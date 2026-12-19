@@ -14,3 +14,15 @@ Personal, distraction-free English speaking and sentence-immersion PWA (B1 → C
 1. Open the GitHub Pages URL in **Safari**.
 2. Tap the **Share** icon (`↑`) → **Add to Home Screen** (`إضافة إلى الشاشة الرئيسية`).
 3. Launch **FluentPlay** from your Home Screen (works offline, keeps local storage persistent).
+
+## Rebuilding the inlined CSS
+Tailwind utilities are prebuilt and inlined in `index.html` (`<style id="tw">`) so the app renders offline.
+If you add or change Tailwind classes, rebuild and replace the contents of that `<style>` tag:
+
+```bash
+npm i -D tailwindcss@3
+sed '/const OXFORD_RAW/d' index.html > /tmp/tw-content.html   # skip the 650 KB data line
+echo 'module.exports={content:["/tmp/tw-content.html"]}' > tailwind.config.js
+printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/tw-in.css
+npx tailwindcss -c tailwind.config.js -i /tmp/tw-in.css -o /tmp/tw-out.css --minify
+```

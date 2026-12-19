@@ -14,7 +14,6 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preload" href="./fonts/SomarSans-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="./fonts/SomarSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     @font-face {
       font-family: "Somar Sans";
@@ -422,6 +421,8 @@
       outline-offset: 2px;
     }
   </style>
+  <!-- Tailwind v3 utilities, prebuilt and inlined so the app works offline (rebuild: see README) -->
+  <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.isolate{isolation:isolate}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.col-span-4{grid-column:span 4/span 4}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-14{height:3.5rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.max-h-72{max-height:18rem}.max-h-\[88vh\]{max-height:88vh}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-5{width:1.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[180px\]{min-width:180px}.max-w-4xl{max-width:56rem}.max-w-\[88\%\]{max-width:88%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink,.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-10{grid-template-columns:repeat(10,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:.25rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.text-start{text-align:start}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:flex-1{flex:1 1 0%}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style>
 </head>
 <body class="min-h-screen">
 
@@ -489,7 +490,7 @@
               <span>4 دقائق</span>
             </div>
             <div class="text-sm font-medium">قبل النسيان</div>
-            <div id="hm-ph-2-sub" class="text-[11px] muted">6 جمل FSRS-6</div>
+            <div id="hm-ph-2-sub" class="text-[11px] muted">مراجعات FSRS-6 + كلمات جديدة</div>
           </div>
           <div id="hm-ph-3" class="inset p-3.5 space-y-1">
             <div class="flex items-center justify-between text-xs muted">
@@ -576,7 +577,7 @@
           </div>
         </div>
 
-        <!-- PHASE 2: FSRS-6 ADAPTIVE SENTENCE REVIEW (6 Sentences) -->
+        <!-- PHASE 2: FSRS-6 ADAPTIVE SENTENCE REVIEW (all due cards + capped new cards, cloze recall) -->
         <div id="run-p2" class="hidden space-y-5 text-center">
           <div class="flex items-center justify-center gap-2 text-xs muted">
             <span id="rp2-lvl" class="ltr font-semibold" style="color:var(--fp-primary)">B2</span>
@@ -584,7 +585,13 @@
             <span id="rp2-reason">مراجعة قبل النسيان</span>
           </div>
           <p id="rp2-sent" class="ltr text-xl sm:text-2xl leading-relaxed"></p>
-          <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <p id="rp2-hint" class="hidden ltr text-sm muted"></p>
+          <div id="rp2-ask" class="flex items-center gap-2 max-w-md mx-auto">
+            <input id="rp2-inp" dir="ltr" class="field ltr flex-1" placeholder="Type the missing word..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+            <button id="rp2-check" class="btn-primary shrink-0">تحقق</button>
+          </div>
+          <p id="rp2-msg" class="hidden text-sm font-medium"></p>
+          <div id="rp2-audio" class="hidden flex flex-wrap items-center justify-center gap-2.5">
             <button id="rp2-play" class="btn-primary">
               <svg class="ic" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               <span>استمع للجملة</span>
@@ -600,7 +607,7 @@
             <p id="rp2-def" class="ltr text-sm muted"></p>
           </div>
           <div id="rp2-rev-wrap" class="flex justify-center">
-            <button id="rp2-reveal" class="ctrl px-6">إظهار المعنى</button>
+            <button id="rp2-reveal" class="ctrl px-6">مش فاكرها — اظهر الإجابة</button>
           </div>
           <div id="rp2-grade-wrap" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
             <button class="rp2-g ctrl flex-col gap-0.5 py-2.5" data-g="1"><span class="inline-flex items-center gap-1.5"><span class="dot dot-weak"></span><span>نسيتها</span></span><span id="riv-1" class="text-[11px] muted num">10 د</span></button>
@@ -919,8 +926,9 @@
 
         <!-- Step Footer Rating -->
         <div class="pt-5 flex flex-wrap items-center justify-between gap-3" style="border-top:1px solid var(--fp-line);">
-          <span class="text-xs muted">تقييم الخطوة والانتقال للتالية</span>
-          <div class="flex items-center gap-2 flex-wrap">
+          <span id="r-foot-lbl" class="text-xs muted">انتقل للخطوة التالية</span>
+          <button id="r-next-step" class="btn-primary">التالي</button>
+          <div id="r-rate-wrap" class="hidden flex items-center gap-2 flex-wrap">
             <button class="r-rate ctrl" data-r="weak"><span class="dot dot-weak"></span><span>صعبة</span></button>
             <button class="r-rate ctrl" data-r="shaky"><span class="dot dot-shaky"></span><span>تمام</span></button>
             <button class="r-rate ctrl" data-r="mastered"><span class="dot dot-mastered"></span><span>سهلة</span></button>
@@ -2043,7 +2051,7 @@ Start now with Question 1.`
     }
 
     const DEF = {
-      xp: 0, streak: 0, lastDay: '', todayKey: '', todayReviews: 0, todayRounds: 0, todaySessionDone: false,
+      xp: 0, streak: 0, lastDay: '', todayKey: '', todayReviews: 0, todayRounds: 0, todayNew: 0, todaySessionDone: false,
       targetLevel: 'B2',
       quests: {}, month: 1, bch: 1, sep: 1,
       packMastery: {}, oxProgress: {}, customWords: [],
@@ -2072,14 +2080,28 @@ Start now with Question 1.`
         s.todayKey = td;
         s.todayReviews = 0;
         s.todayRounds = 0;
+        s.todayNew = 0;
         s.todaySessionDone = false;
         s.quests = {};
       }
+      if (typeof s.todayNew !== 'number' || Number.isNaN(s.todayNew)) s.todayNew = 0;
+      // Migrate v9 "mastered" labels (one tap = mastered) to the stricter rule: S >= 21 days AND >= 3 reviews
+      Object.keys(s.oxProgress).forEach(k => {
+        const v = s.oxProgress[k];
+        if (!v || typeof v !== 'object') { delete s.oxProgress[k]; return; }
+        if (v.m === 'mastered' && !isMasteredCard(v)) v.m = 'shaky';
+      });
+      Object.keys(s.packMastery).forEach(id => {
+        const c = s.oxProgress['fp:' + id];
+        if (s.packMastery[id] === 'mastered' && !(c && isMasteredCard(c))) s.packMastery[id] = 'shaky';
+      });
       if (s.lastDay && s.lastDay !== td && s.lastDay !== localYesterday()) {
         s.streak = 0;
       }
       return s;
     }
+
+    function isMasteredCard(c) { return Boolean(c) && (c.s || 0) >= 21 && (c.reps || 0) >= 3; }
 
     function loadS() {
       try {
@@ -2148,13 +2170,19 @@ Start now with Question 1.`
 
     // iPhone 16 / iOS Safari-Safe Synchronous TTS + Real Human Native Audio for Words
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    let enVoices = [];
+    let enVoices = [], naturalVoices = [];
+    // iOS 17+ exposes novelty / Eloquence voices as local en-US voices (Bubbles, Zarvox, Grandma...).
+    // They must never be used, least of all for minimal-pair ear tests.
+    const JUNK_VOICE_RE = /\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Fred|Kathy|Princess|Deranged|Hysterical|Pipe Organ|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
+    // Real human-sounding voices across accents (US/UK/AU/IE/IN/ZA) for high-variability listening
+    const NATURAL_VOICE_RE = /^(Samantha|Aaron|Nicky|Alex|Ava|Allison|Evan|Nathan|Noelle|Joelle|Susan|Tom|Zoe|Daniel|Arthur|Martha|Kate|Oliver|Serena|Stephanie|Karen|Lee|Catherine|Gordon|Moira|Rishi|Veena|Tessa|Fiona|Google (US|UK) English|Microsoft .*(Online|Natural))\b/i;
     function refreshVoices() {
       if (!('speechSynthesis' in window)) return;
-      const all = window.speechSynthesis.getVoices() || [];
+      const all = (window.speechSynthesis.getVoices() || []).filter(v => /^en[-_]/i.test(v.lang) && !JUNK_VOICE_RE.test(v.name));
       // Prefer localService voices on iOS so remote/undownloaded voices never play silent
-      const localEn = all.filter(v => /^en[-_]/i.test(v.lang) && v.localService);
-      enVoices = localEn.length ? localEn : all.filter(v => /^en[-_]/i.test(v.lang));
+      const localEn = all.filter(v => v.localService);
+      enVoices = localEn.length ? localEn : all;
+      naturalVoices = enVoices.filter(v => NATURAL_VOICE_RE.test(v.name));
     }
     if ('speechSynthesis' in window) {
       refreshVoices();
@@ -2164,7 +2192,10 @@ Start now with Question 1.`
     function pickEnVoice(varied) {
       if (!enVoices.length) refreshVoices();
       if (!enVoices.length) return null;
-      if (varied) return enVoices[Math.floor(Math.random() * enVoices.length)];
+      if (varied) {
+        if (naturalVoices.length >= 2) return naturalVoices[Math.floor(Math.random() * naturalVoices.length)];
+        varied = false; // too few safe voices: fall back to the single best voice
+      }
       if (isIOS) {
         // On iPhone, Samantha / Aaron / Nicky local en-US voices are most reliable; otherwise let iOS default en-US pick
         return enVoices.find(v => /en[-_]US/i.test(v.lang) && /(Samantha|Aaron|Nicky|Alex)/i.test(v.name)) || null;
@@ -2197,7 +2228,10 @@ Start now with Question 1.`
         .finally(() => { dictFetching.delete(key); });
     }
 
+    // Every new utterance invalidates callbacks of older ones (cancel() fires their onerror on iOS)
+    let speakSeq = 0;
     function speak(txt, rate = 0.94, opts = {}) {
+      const mySeq = ++speakSeq;
       try { wordAudioEl.pause(); } catch {}
       if (!('speechSynthesis' in window)) {
         toast('النطق التلقائي غير مدعوم في هذا المتصفح');
@@ -2221,10 +2255,18 @@ Start now with Question 1.`
       u.rate = rate;
       u.volume = 1;
       if (opts.onEnd) {
-        let done = false;
-        const fin = () => { if (!done) { done = true; opts.onEnd(); } };
+        let done = false, watchdog = null;
+        const fin = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(watchdog);
+          if (mySeq === speakSeq) opts.onEnd();
+        };
         u.onend = fin;
         u.onerror = fin;
+        // iOS Safari sometimes never fires onend (after cancel→speak, or when the screen locks)
+        const words = clean.split(' ').length;
+        watchdog = setTimeout(fin, Math.round((words * 650) / Math.max(0.5, rate)) + 2500);
       }
       try { window.speechSynthesis.speak(u); } catch { if (opts.onEnd) opts.onEnd(); }
     }
@@ -2241,6 +2283,7 @@ Start now with Question 1.`
       const cachedUrl = dictAudioCache.get(key);
       if (cachedUrl) {
         try {
+          speakSeq++;
           if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending) window.speechSynthesis.cancel();
           wordAudioEl.pause();
           wordAudioEl.src = cachedUrl;
@@ -2415,8 +2458,29 @@ Start now with Question 1.`
 
       const rawInterval = grade === 1 ? (10 / 1440) : Math.max(1, Math.round((s / factor) * (Math.pow(0.9, 1 / decay) - 1)));
       const due = grade === 1 ? (nowMs + 10 * 60000) : (nowMs + rawInterval * DAY_MS);
-      const m = grade === 1 ? 'weak' : (s >= 7 ? 'mastered' : 'shaky');
+      const m = grade === 1 ? 'weak' : (isMasteredCard({ s, reps }) ? 'mastered' : 'shaky');
       return { d: +d.toFixed(2), s: +s.toFixed(2), due, last: nowMs, reps, lapses, m, ivDays: rawInterval };
+    }
+
+    // Review-debt guard: reviews always come first; new cards only while the due pile is small
+    const NEW_PER_DAY = 5;      // max brand-new cards introduced per day (all rooms combined)
+    const NEW_GATE_DUE = 10;    // introduce no new cards while this many (or more) are due
+    const DUE_CAP = 25;         // max due cards per Auto-Pilot session
+    function newLeftToday() { return Math.max(0, NEW_PER_DAY - (state.todayNew || 0)); }
+    function gradeKey(k, g, countsAsNew = true) {
+      const prev = state.oxProgress[k];
+      if (!prev && countsAsNew) state.todayNew = (state.todayNew || 0) + 1;
+      state.oxProgress[k] = fsrsNext(prev, g, Date.now());
+      return state.oxProgress[k];
+    }
+    function countDue(now = Date.now()) {
+      let n = 0;
+      for (const k in state.oxProgress) {
+        if (k.startsWith('fp:')) continue;
+        const p = state.oxProgress[k];
+        if (p && p.due <= now) n++;
+      }
+      return n;
     }
 
     function fmtInterval(ivDays, grade) {
@@ -2828,6 +2892,10 @@ Start now with Question 1.`
       document.getElementById('r-step-label').textContent = `الخطوة ${curStep} من 5`;
       document.querySelectorAll('.step-btn').forEach(b => b.setAttribute('data-active', parseInt(b.dataset.st, 10) === curStep ? 'true' : 'false'));
       for (let i = 1; i <= 5; i++) document.getElementById('st-' + i).classList.toggle('hidden', i !== curStep);
+      const last = curStep >= 5;
+      document.getElementById('r-next-step').classList.toggle('hidden', last);
+      document.getElementById('r-rate-wrap').classList.toggle('hidden', !last);
+      document.getElementById('r-foot-lbl').textContent = last ? 'قيّم الكلمة كلها: تحدد موعد مراجعتها القادمة' : 'انتقل للخطوة التالية';
     }
 
     function renderConv() {
@@ -3023,8 +3091,6 @@ Start now with Question 1.`
         const closing = `Great work using "${p.word}" across 5 full turns. Rate this round below when ready.`;
         cMsgs.push({ role: 'ai', text: closing });
         renderConv(); speak(closing, 0.95);
-        state.todayRounds = (state.todayRounds || 0) + 1;
-        recordActivityDay();
         addXP(30);
         return;
       }
@@ -3044,17 +3110,26 @@ Start now with Question 1.`
     document.getElementById('s5-send').addEventListener('click', sendS5);
     document.getElementById('s5-inp').addEventListener('keydown', e => { if (e.key === 'Enter') sendS5(); });
 
+    document.getElementById('r-next-step').addEventListener('click', () => {
+      if (curStep >= 5) return;
+      curStep += 1;
+      addXP(10, true);
+      renderStepView();
+    });
     document.querySelectorAll('.r-rate').forEach(b => b.addEventListener('click', () => {
       const r = b.dataset.r;
       if (curStep < 5) {
         curStep += 1;
-        addXP(10, true);
         renderStepView();
       } else {
-        state.packMastery[activePack.id] = r;
+        // Every round (flagship pack or Oxford word) is scheduled by FSRS-6; "mastered" is earned over reviews
+        const g = r === 'weak' ? 1 : r === 'shaky' ? 3 : 4;
         if (activePack.isOx && activePack.oxRow) {
-          const g = r === 'weak' ? 1 : r === 'shaky' ? 3 : 4;
-          state.oxProgress[wKey(activePack.oxRow)] = fsrsNext(state.oxProgress[wKey(activePack.oxRow)], g, Date.now());
+          const card = gradeKey(wKey(activePack.oxRow), g);
+          state.packMastery[activePack.id] = card.m;
+        } else {
+          const card = gradeKey('fp:' + activePack.id, g, false);
+          state.packMastery[activePack.id] = card.m;
         }
         state.todayRounds = (state.todayRounds || 0) + 1;
         recordActivityDay();
@@ -3109,7 +3184,7 @@ Start now with Question 1.`
       if (isBrowse) renderBrowse(pool); else pickStudyCard(pool);
     }
 
-    function pickNextCardFromPool(pool) {
+    function pickNextCardFromPool(pool, allowExtra = false) {
       if (!pool.length) return null;
       const now = Date.now();
       const due = [], unseen = [];
@@ -3126,10 +3201,12 @@ Start now with Question 1.`
         due.sort((a, b) => a.r - b.r);
         return due[0].row;
       }
-      // Uniform random across ALL unseen words (no alphabetical A-word lock-in!)
-      if (unseen.length) {
+      // New cards only within today's budget and while the global due pile is small
+      if (unseen.length && newLeftToday() > 0 && countDue(now) < NEW_GATE_DUE) {
         return unseen[Math.floor(Math.random() * unseen.length)];
       }
+      // Passive listening (commute loop) may replay already-seen sentences; graded study may not
+      if (!allowExtra) return null;
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
@@ -3137,7 +3214,9 @@ Start now with Question 1.`
       clearRecContainer('vr-rec-out');
       vxCur = pickNextCardFromPool(pool);
       if (!vxCur) {
-        document.getElementById('vr-sentence').textContent = 'لا توجد جمل في هذا القسم بعد';
+        document.getElementById('vr-sentence').textContent = pool.length
+          ? `خلصت مراجعات اليوم وحد الكلمات الجديدة (${NEW_PER_DAY} يوميا). ارجع بكرة، أو شغّل حلقة الاستماع.`
+          : 'لا توجد جمل في هذا القسم بعد';
         ['vr-back', 'vr-rev-wrap', 'vr-grade-wrap', 'vr-cloze-box', 'vr-cloze-msg'].forEach(id => document.getElementById(id).classList.add('hidden'));
         return;
       }
@@ -3161,6 +3240,8 @@ Start now with Question 1.`
       document.getElementById('vr-cloze-box').classList.toggle('hidden', !isCloze);
       document.getElementById('vr-cloze-inp').value = '';
       document.getElementById('vr-cloze-msg').classList.add('hidden');
+      vxClozeOk = null;
+      setGradeLock('.vr-g', null);
 
       document.getElementById('vr-word').textContent = w;
       document.getElementById('vr-ipa').textContent = ipa || '';
@@ -3174,6 +3255,26 @@ Start now with Question 1.`
       [1, 2, 3, 4].forEach(g => {
         const sim = fsrsNext(pr, g, now);
         document.getElementById('iv-' + g).textContent = fmtInterval(sim.ivDays, g);
+      });
+    }
+
+    let vxClozeOk = null;
+    // Strict-ish cloze match: whole answer must be the word or one of its inflected forms
+    function isClozeAnswerOk(ans, word) {
+      const a = String(ans || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const w = String(word || '').trim().toLowerCase();
+      if (!a) return false;
+      if (a === w) return true;
+      const re = buildWordRegex(word);
+      if (!re) return false;
+      const m = a.match(re);
+      return Boolean(m && m[0].length === a.length);
+    }
+    // ok === false → only Again/Hard allowed; ok === true or null → all grades
+    function setGradeLock(sel, ok) {
+      document.querySelectorAll(sel).forEach(b => {
+        const g = parseInt(b.dataset.g, 10);
+        b.disabled = ok === false && g >= 3;
       });
     }
 
@@ -3192,10 +3293,12 @@ Start now with Question 1.`
       const msg = document.getElementById('vr-cloze-msg');
       msg.classList.remove('hidden');
       if (!ans) { msg.textContent = 'اكتب تخمينك أولا'; msg.style.color = 'var(--fp-muted)'; return; }
-      const ok = ans === target || buildWordRegex(vxCur[0])?.test(ans);
+      const ok = isClozeAnswerOk(ans, vxCur[0]);
+      vxClozeOk = ok;
       msg.textContent = ok ? `صحيح — ${vxCur[0]}` : `الكلمة المطلوبة هي: ${vxCur[0]}`;
       msg.style.color = ok ? 'var(--fp-success)' : 'var(--fp-error)';
       revealVaultCard();
+      setGradeLock('.vr-g', ok);
     });
     document.getElementById('vr-cloze-inp').addEventListener('keydown', e => {
       if (e.key === 'Enter') document.getElementById('vr-cloze-chk').click();
@@ -3268,9 +3371,9 @@ Start now with Question 1.`
     document.querySelectorAll('.vr-g').forEach(b => b.addEventListener('click', () => {
       if (!vxCur) return;
       const g = parseInt(b.dataset.g, 10);
-      const k = wKey(vxCur);
-      state.oxProgress[k] = fsrsNext(state.oxProgress[k], g, Date.now());
-      recordAdaptiveGrade(g);
+      gradeKey(wKey(vxCur), g);
+      // Only an objectively checked cloze answer is a trustworthy signal for the i+1 engine
+      if (vxClozeOk !== null) recordAdaptiveGrade(vxClozeOk ? 3 : 1);
       state.todayReviews = (state.todayReviews || 0) + 1;
       if (state.todayReviews >= 15) recordActivityDay();
       addXP(g >= 3 ? 8 : 5, true);
@@ -3302,7 +3405,7 @@ Start now with Question 1.`
     function runCommuteCard(row) {
       if (!cmActive) return;
       const pool = filtWords();
-      cmCur = row || pickNextCardFromPool(pool);
+      cmCur = row || pickNextCardFromPool(pool, true);
       if (!cmCur) { stopCommute(); toast('لا توجد جمل في هذا الفلتر'); return; }
       const [w, lvl, pos, ipa, def, ex] = cmCur;
       document.getElementById('cm-sent').innerHTML = markWord(ex, w, false);
@@ -3356,14 +3459,16 @@ Start now with Question 1.`
     });
     document.getElementById('cm-hard').addEventListener('click', () => {
       if (!cmCur) return;
-      state.oxProgress[wKey(cmCur)] = fsrsNext(state.oxProgress[wKey(cmCur)], 1, Date.now());
+      gradeKey(wKey(cmCur), 1);
       saveS(); clearTimeout(cmTimer);
       toast('تم تسجيلها كصعبة');
       if (cmActive) runCommuteCard();
     });
     document.getElementById('cm-good').addEventListener('click', () => {
       if (!cmCur) return;
-      state.oxProgress[wKey(cmCur)] = fsrsNext(state.oxProgress[wKey(cmCur)], 3, Date.now());
+      const prevCm = state.oxProgress[wKey(cmCur)];
+      // Grade only if due (or new within budget); early "good" taps on replayed sentences would distort FSRS
+      if (prevCm ? prevCm.due <= Date.now() : newLeftToday() > 0) gradeKey(wKey(cmCur), 3);
       state.todayReviews = (state.todayReviews || 0) + 1;
       if (state.todayReviews >= 15) recordActivityDay();
       addXP(8, true); clearTimeout(cmTimer);
@@ -3792,7 +3897,8 @@ Start now with Question 1.`
         .filter(([, v]) => v.m === 'weak' || v.lapses > 0)
         .sort((a, b) => (b[1].last || 0) - (a[1].last || 0))
         .slice(0, 10)
-        .map(([k]) => k.split('__')[0]);
+        .map(([k]) => k.startsWith('fp:') ? (FLAGSHIP_PACKS.find(p => 'fp:' + p.id === k)?.word || '') : k.split('__')[0])
+        .filter(Boolean);
       const customSample = state.customWords.slice(0, 6).map(r => `${r[0]} ("${r[5]}")`);
       const listA = weakKeys.length ? weakKeys.join(', ') : 'nuance, articulate, pragmatic, mitigate, bottleneck';
       const listB = customSample.length ? `\nMy recently mined sentences:\n- ${customSample.join('\n- ')}` : '';
@@ -3978,7 +4084,7 @@ Start now with Question 1.`
         picked.push({ row, reason });
       };
 
-      // 1. Due FSRS-6 cards sorted by lowest Retrievability R (urgent before forgetting)
+      // 1. ALL due FSRS-6 cards (capped), lowest Retrievability R first: reviews always beat new cards
       const all = allWords();
       const due = [];
       for (let i = 0; i < all.length; i++) {
@@ -3986,30 +4092,48 @@ Start now with Question 1.`
         if (pr && pr.due <= now) due.push({ row: all[i], r: fsrsRetrievability(pr, now) });
       }
       due.sort((a, b) => a.r - b.r);
-      due.slice(0, 4).forEach(x => pushRow(x.row, 'مراجعة قبل النسيان (FSRS-6)'));
+      due.slice(0, DUE_CAP).forEach(x => pushRow(x.row, 'مراجعة قبل النسيان (FSRS-6)'));
 
-      // 2. Unseen user-saved custom words (highest personal relevance)
+      // 2. New cards only within today's budget, and none while the due pile is large
+      let newBudget = due.length >= NEW_GATE_DUE ? 0 : newLeftToday();
       const unseenCustom = state.customWords.filter(r => !state.oxProgress[wKey(r)]);
-      unseenCustom.slice(0, 2).forEach(r => pushRow(r, 'من كلماتك المحفوظة'));
+      for (const r of unseenCustom) {
+        if (newBudget <= 0) break;
+        const before = picked.length;
+        pushRow(r, 'من كلماتك المحفوظة');
+        if (picked.length > before) newBudget--;
+      }
 
-      // 3. Fill up to 6 with adaptive i+1 clean full sentences
+      // 3. Adaptive i+1 clean full sentences with the remaining new budget
       const basePool = OXFORD_RAW.filter(r => r[1] === prof.base && isCleanSentence(r[5]) && !state.oxProgress[wKey(r)]);
       const stretchPool = OXFORD_RAW.filter(r => r[1] === prof.stretch && isCleanSentence(r[5]) && !state.oxProgress[wKey(r)]);
-      while (picked.length < 6) {
+      let guard = 0;
+      while (newBudget > 0 && guard++ < 50) {
         const wantStretch = prof.stretchRatio > 0 && stretchPool.length && Math.random() < prof.stretchRatio;
-        const src = wantStretch ? stretchPool : (basePool.length ? basePool : OXFORD_RAW);
+        const src = wantStretch ? stretchPool : basePool;
         const cand = src[Math.floor(Math.random() * src.length)];
         if (!cand) break;
+        const before = picked.length;
         pushRow(cand, wantStretch ? `تحدٍّ تلقائي (${cand[1]})` : `جملة جديدة (${cand[1]})`);
+        if (picked.length > before) newBudget--;
       }
       return picked;
     }
 
     function pickAdaptiveDeepPack() {
       const prof = computeAdaptiveProfile();
-      const basePacks = packsForLevel(prof.base).filter(p => state.packMastery[p.id] !== 'mastered');
+      const now = Date.now();
+      // 1. Any flagship pack whose FSRS review is due (interview vocabulary gets real spaced retrieval)
+      const duePacks = FLAGSHIP_PACKS
+        .map(p => ({ p, c: state.oxProgress['fp:' + p.id] }))
+        .filter(x => x.c && x.c.due <= now)
+        .sort((a, b) => fsrsRetrievability(a.c, now) - fsrsRetrievability(b.c, now));
+      if (duePacks.length) return duePacks[0].p;
+      // 2. Next never-studied pack at base level, then stretch level
+      const unseen = lvl => packsForLevel(lvl).filter(p => !state.oxProgress['fp:' + p.id]);
+      const basePacks = unseen(prof.base);
       if (basePacks.length) return basePacks[0];
-      const stretchPacks = packsForLevel(prof.stretch).filter(p => state.packMastery[p.id] !== 'mastered');
+      const stretchPacks = unseen(prof.stretch);
       if (stretchPacks.length) return stretchPacks[0];
       return pickOxfordForLevel(prof.base) || FLAGSHIP_PACKS[0];
     }
@@ -4019,11 +4143,12 @@ Start now with Question 1.`
       document.getElementById('hm-adapt-lbl').textContent = prof.label;
 
       const now = Date.now();
-      const dueCnt = Object.values(state.oxProgress).filter(p => p && p.due <= now).length;
+      const dueCnt = countDue(now);
       const masteredCnt = Object.values(state.oxProgress).filter(p => p && p.m === 'mastered').length;
       const deepPack = pickAdaptiveDeepPack();
 
-      document.getElementById('hm-ph-2-sub').textContent = dueCnt ? `${Math.min(6, dueCnt)} مستحقة الآن + جمل جديدة` : '6 جمل متكيّفة FSRS-6';
+      const newCnt = dueCnt >= NEW_GATE_DUE ? 0 : newLeftToday();
+      document.getElementById('hm-ph-2-sub').textContent = `${Math.min(DUE_CAP, dueCnt)} مراجعة · ${newCnt} جديدة (استرجاع بالكتابة)`;
       document.getElementById('hm-ph-3-sub').textContent = `كلمة اليوم: ${deepPack.word}`;
 
       const startBtn = document.getElementById('hm-start');
@@ -4121,7 +4246,16 @@ Start now with Question 1.`
       setRunnerView('run-p2', 'المرحلة 2 من 4 · تثبيت قبل النسيان', `${sp2Idx + 1} / ${sp2Queue.length}`, pct);
       document.getElementById('rp2-lvl').textContent = lvl === 'CUSTOM' ? 'كلماتي' : lvl;
       document.getElementById('rp2-reason').textContent = item.reason;
-      document.getElementById('rp2-sent').innerHTML = markWord(ex, w, false);
+      document.getElementById('rp2-sent').innerHTML = markWord(ex, w, true);
+      const hint = document.getElementById('rp2-hint');
+      hint.textContent = def ? `${pos ? pos + ': ' : ''}${def}` : '';
+      hint.classList.toggle('hidden', !def);
+      document.getElementById('rp2-inp').value = '';
+      document.getElementById('rp2-ask').classList.remove('hidden');
+      document.getElementById('rp2-msg').classList.add('hidden');
+      document.getElementById('rp2-audio').classList.add('hidden');
+      sp2Ok = null;
+      setGradeLock('.rp2-g', null);
       document.getElementById('rp2-word').textContent = w;
       document.getElementById('rp2-ipa').textContent = ipa || '';
       document.getElementById('rp2-def').textContent = def || '';
@@ -4133,6 +4267,25 @@ Start now with Question 1.`
         const sim = fsrsNext(pr, g, now);
         document.getElementById('riv-' + g).textContent = fmtInterval(sim.ivDays, g);
       });
+    }
+
+    let sp2Ok = null;
+    function revealSessionP2(ok) {
+      const it = sp2Queue[sp2Idx]; if (!it) return;
+      sp2Ok = ok;
+      const [w, , , , , ex] = it.row;
+      document.getElementById('rp2-sent').innerHTML = markWord(ex, w, false);
+      document.getElementById('rp2-ask').classList.add('hidden');
+      const msg = document.getElementById('rp2-msg');
+      msg.textContent = ok ? `صحيح — ${w}` : `الكلمة المطلوبة: ${w}`;
+      msg.style.color = ok ? 'var(--fp-success)' : 'var(--fp-error)';
+      msg.classList.remove('hidden');
+      document.getElementById('rp2-audio').classList.remove('hidden');
+      document.getElementById('rp2-back').classList.remove('hidden');
+      document.getElementById('rp2-rev-wrap').classList.add('hidden');
+      document.getElementById('rp2-grade-wrap').classList.remove('hidden');
+      setGradeLock('.rp2-g', ok);
+      speak(ex, 0.94); // hear it once in context right after the retrieval attempt (this runs inside the tap)
     }
 
     function enterSessionPhase3() {
@@ -4204,16 +4357,22 @@ Start now with Question 1.`
     document.getElementById('rp2-slow').addEventListener('click', () => {
       const it = sp2Queue[sp2Idx]; if (it) speak(it.row[5], 0.78);
     });
-    document.getElementById('rp2-reveal').addEventListener('click', () => {
-      document.getElementById('rp2-back').classList.remove('hidden');
-      document.getElementById('rp2-rev-wrap').classList.add('hidden');
-      document.getElementById('rp2-grade-wrap').classList.remove('hidden');
+    document.getElementById('rp2-reveal').addEventListener('click', () => revealSessionP2(false));
+    document.getElementById('rp2-check').addEventListener('click', () => {
+      const it = sp2Queue[sp2Idx]; if (!it) return;
+      const ans = document.getElementById('rp2-inp').value;
+      if (!ans.trim()) { toast('اكتب تخمينك أولا، أو اضغط مش فاكرها'); return; }
+      revealSessionP2(isClozeAnswerOk(ans, it.row[0]));
+    });
+    document.getElementById('rp2-inp').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('rp2-check').click();
     });
     document.querySelectorAll('.rp2-g').forEach(b => b.addEventListener('click', () => {
       const it = sp2Queue[sp2Idx]; if (!it) return;
       const g = parseInt(b.dataset.g, 10);
-      state.oxProgress[wKey(it.row)] = fsrsNext(state.oxProgress[wKey(it.row)], g, Date.now());
-      recordAdaptiveGrade(g);
+      gradeKey(wKey(it.row), g);
+      // The i+1 engine learns from the objective cloze result, not the self-grade
+      recordAdaptiveGrade(sp2Ok ? 3 : 1);
       state.todayReviews = (state.todayReviews || 0) + 1;
       addXP(g >= 3 ? 8 : 5, true);
       sp2Idx++;
