@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluentplay-v11-audio';
+const CACHE_NAME = 'fluentplay-v12-offline-css';
 const ASSETS = [
   './',
   './index.html',
