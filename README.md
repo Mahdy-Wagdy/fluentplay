@@ -20,11 +20,11 @@ Tailwind utilities are prebuilt and inlined in `index.html` (`<style id="tw">`) 
 After adding or changing Tailwind classes, rebuild (needs Node; downloads tailwindcss@3 via npx):
 
 ```bash
-node tools/build-css.mjs
+node scripts/build-css.mjs
 ```
 
 To check that nothing is missing, without writing anything (exits 1 if a class has no CSS):
 
 ```bash
-node tools/build-css.mjs --check
+node scripts/build-css.mjs --check
 ```
