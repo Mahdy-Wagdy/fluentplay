@@ -2,3 +2,6 @@ tools/
 data/
 .hillclimb/
 .DS_Store
+
+private_*.json
+fluentplay_for_claude_review.html

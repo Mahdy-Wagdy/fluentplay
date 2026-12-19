@@ -1162,9 +1162,10 @@
     <!-- ==================== ROOM 4: PRONUNCIATION LAB, STAR ARENA, NO-FREEZE ==================== -->
     <section id="room-lab" class="hidden space-y-5">
       <div class="seg-bar seg-bar-auto" role="group" aria-label="تمارين النطق والإنترفيو">
-        <button class="lab-sub seg-opt" data-sub="pairs" aria-pressed="true">مختبر النطق</button>
+        <button class="lab-sub seg-opt" data-sub="pairs" aria-pressed="true">النطق</button>
         <button class="lab-sub seg-opt" data-sub="arena" aria-pressed="false">إنترفيو <span class="num">3/2/1</span></button>
-        <button class="lab-sub seg-opt" data-sub="nofreeze" aria-pressed="false">إعادة الصياغة</button>
+        <button class="lab-sub seg-opt" data-sub="nofreeze" aria-pressed="false">الصياغة</button>
+        <button class="lab-sub seg-opt" data-sub="cv" aria-pressed="false">ملفي</button>
       </div>
 
       <!-- SUB 1: EGYPTIAN-ARABIC L1 PHONETICS + HVPT BLIND EAR TEST -->
@@ -1302,6 +1303,103 @@
         </div>
         <div id="nf-rec-out" class="space-y-2 text-start"></div>
         <div id="nf-ex" class="hidden inset p-4 text-sm ltr text-start"></div>
+      </div>
+
+      <!-- SUB 4: PRIVACY-FIRST PERSONAL CV PITCH & STAR INTERVIEW KIT (LOCAL-ONLY) -->
+      <div id="subp-cv" class="hidden space-y-5">
+        <!-- Empty / Import Setup Panel (Zero PII in Public Repo) -->
+        <div id="cv-empty" class="panel p-5 sm:p-6 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-semibold">ملف الإنترفيو الشخصي (محفوظ على جهازك فقط)</h2>
+            <p class="text-xs muted leading-relaxed">الصق ملف الـ JSON الخاص بسيرتك الذاتية مرة واحدة هنا للتدريب على التقديم الشخصي (30 / 60 / 90 ثانية) وقصص STAR وأسئلة المتابعة. بياناتك تُحفظ محليا على هذا الجهاز فقط ولا تُرفع لأي سيرفر.</p>
+          </div>
+          <textarea id="cv-json-inp" rows="4" dir="ltr" class="field ltr" placeholder='Paste your private Interview Kit JSON here...'></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="cv-import-btn" class="btn-primary">حفظ ملفي على هذا الجهاز</button>
+          </div>
+        </div>
+
+        <!-- Loaded Personal Interview Trainer -->
+        <div id="cv-loaded" class="hidden space-y-5">
+          <!-- Pitch Trainer (30s / 60s / 90s + Blur-to-Recall) -->
+          <div class="panel p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="text-xs muted">تقديم نفسي في بداية أي إنترفيو</div>
+                <h2 id="cv-pitch-title" class="text-base font-semibold">تقديم 60 ثانية</h2>
+                <div id="cv-headline" class="text-xs muted ltr"></div>
+              </div>
+              <div class="seg-bar seg-bar-auto" role="group" aria-label="مدة التقديم">
+                <button class="cv-dur seg-opt" data-d="s30" aria-pressed="false"><span class="num">30</span> ث</button>
+                <button class="cv-dur seg-opt" data-d="s60" aria-pressed="true"><span class="num">60</span> ث</button>
+                <button class="cv-dur seg-opt" data-d="s90" aria-pressed="false"><span class="num">90</span> ث</button>
+              </div>
+            </div>
+
+            <!-- Memory Anchors (Always Visible — Prevents Robotic Memorization) -->
+            <div class="inset p-4 space-y-2">
+              <div class="text-xs font-medium">نقاط الارتكاز (تكلّم منها بطبيعتك دون حفظ حرفي)</div>
+              <ul id="cv-anchors" class="space-y-1 text-xs ltr leading-relaxed muted"></ul>
+            </div>
+
+            <!-- Full Spoken Pitch with Blur-to-Recall -->
+            <div class="inset p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 text-xs muted">
+                <span>النص المنطوق المقترح</span>
+                <button id="cv-blur-tog" class="ctrl" style="min-height:36px; padding:4px 10px; font-size:12px;">إخفاء النص للتمرين</button>
+              </div>
+              <p id="cv-pitch-text" class="ltr text-sm sm:text-base leading-relaxed"></p>
+            </div>
+
+            <!-- Audio, Timer & Recording Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="cv-play" class="btn-primary">
+                  <svg class="ic" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <span>استمع للتقديم</span>
+                </button>
+                <button id="cv-slow" class="ctrl"><span>بطيء</span><span class="num text-xs muted">0.80x</span></button>
+                <button id="cv-rec" class="ctrl">
+                  <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <span class="rec-lbl">سجّل تقديمك</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="cv-timer" class="text-2xl font-semibold num">01:00</span>
+                <button id="cv-tgo" class="ctrl">بدء المؤقت</button>
+              </div>
+            </div>
+            <div id="cv-rec-out" class="space-y-2"></div>
+          </div>
+
+          <!-- Personal STAR Stories from Real CV -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-semibold">قصصك الحقيقية بنظام STAR</h3>
+              <span class="text-xs muted">اضغط للتدريب عليها بمؤقت 3/2/1</span>
+            </div>
+            <div id="cv-stories" class="grid sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Tough CV Follow-Up Questions -->
+          <div class="space-y-3">
+            <h3 class="text-base font-semibold">أصعب أسئلة المتابعة المتوقعة من الـ CV</h3>
+            <div id="cv-followups" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Manage Local CV Data -->
+          <div class="panel p-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs muted">محفوظ محليا على جهازك فقط</span>
+            <div class="flex flex-wrap gap-2">
+              <button id="cv-edit-tog" class="ctrl" style="min-height:36px; padding:4px 10px; font-size:12px;">تحديث ملف JSON</button>
+              <button id="cv-clear" class="ctrl" style="min-height:36px; padding:4px 10px; font-size:12px; color:var(--fp-error);">حذف من الجهاز</button>
+            </div>
+          </div>
+          <div id="cv-edit-box" class="hidden panel p-4 space-y-2.5">
+            <textarea id="cv-edit-inp" rows="4" dir="ltr" class="field ltr" placeholder="Paste updated Interview Kit JSON..."></textarea>
+            <button id="cv-edit-save" class="btn-primary">حفظ التحديث</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2057,6 +2155,7 @@ Start now with Question 1.`
       packMastery: {}, oxProgress: {}, customWords: [],
       phonemeStats: { right: 0, total: 0 },
       pairWeakness: {}, recentGrades: [],
+      interviewKit: null,
       geminiKey: ''
     };
 
@@ -2070,6 +2169,7 @@ Start now with Question 1.`
       if (!s.phonemeStats || typeof s.phonemeStats !== 'object') s.phonemeStats = { right: 0, total: 0 };
       if (!s.pairWeakness || typeof s.pairWeakness !== 'object') s.pairWeakness = {};
       if (!Array.isArray(s.recentGrades)) s.recentGrades = [];
+      if (s.interviewKit && typeof s.interviewKit !== 'object') s.interviewKit = null;
       if (typeof s.xp !== 'number' || Number.isNaN(s.xp)) s.xp = 0;
       if (typeof s.streak !== 'number' || Number.isNaN(s.streak)) s.streak = 0;
       if (typeof s.month !== 'number' || s.month < 1 || s.month > 4) s.month = 1;
@@ -2650,11 +2750,12 @@ Start now with Question 1.`
     window.addEventListener('offline', updateConn);
 
     // Stop active timers & commute audio when switching rooms
-    let arInt = null, nfInt = null, rp4Int = null;
+    let arInt = null, nfInt = null, rp4Int = null, cvInt = null;
     function stopAllTimers() {
       if (arInt) { clearInterval(arInt); arInt = null; const b = document.getElementById('ar-go'); if (b) b.textContent = 'بدء'; }
       if (nfInt) { clearInterval(nfInt); nfInt = null; document.getElementById('nf-go')?.classList.remove('hidden'); document.getElementById('nf-stop')?.classList.add('hidden'); }
       if (rp4Int) { clearInterval(rp4Int); rp4Int = null; const b4 = document.getElementById('rp4-go'); if (b4) b4.textContent = 'بدء 90 ثانية'; }
+      if (cvInt) { clearInterval(cvInt); cvInt = null; const bc = document.getElementById('cv-tgo'); if (bc) bc.textContent = 'بدء المؤقت'; }
       stopCommute();
     }
 
@@ -3635,11 +3736,12 @@ Start now with Question 1.`
     document.getElementById('t-sm').addEventListener('click', () => { if (state.sep > 1) { state.sep--; saveS(); renderToday(); } });
     document.getElementById('t-reset').addEventListener('click', () => { state.quests = {}; saveS(); renderToday(); toast('تمت إعادة ضبط مهام اليوم'); });
 
-    // ==================== ROOM 4: PRONUNCIATION LAB, STAR ARENA, NO-FREEZE ====================
+    // ==================== ROOM 4: PRONUNCIATION LAB, STAR ARENA, NO-FREEZE, MY CV KIT ====================
     document.querySelectorAll('.lab-sub').forEach(b => b.addEventListener('click', () => {
       stopAllTimers();
       document.querySelectorAll('.lab-sub').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-      ['pairs', 'arena', 'nofreeze'].forEach(s => document.getElementById('subp-' + s).classList.toggle('hidden', s !== b.dataset.sub));
+      ['pairs', 'arena', 'nofreeze', 'cv'].forEach(s => document.getElementById('subp-' + s).classList.toggle('hidden', s !== b.dataset.sub));
+      if (b.dataset.sub === 'cv') renderCVKit();
     }));
 
     // Blind Ear Test (HVPT 2-AFC)
@@ -4403,6 +4505,156 @@ Start now with Question 1.`
     document.getElementById('rd-gemini').addEventListener('click', () => copyText(MASTER_PROMPTS[1].body, 'تم نسخ برومبت Gemini Live'));
     document.getElementById('rd-home').addEventListener('click', () => { sessionActive = false; sessionPhase = 0; renderHome(); });
 
+    // ==================== MY CV INTERVIEW KIT (LOCAL-ONLY, ZERO PII IN REPO) ====================
+    let cvDur = 's60', cvBlur = false, cvLeft = 60, cvEndAt = 0;
+
+    function getActivePitch() {
+      const k = state.interviewKit;
+      if (!k || !k.pitches) return null;
+      return k.pitches[cvDur] || k.pitches.s60 || Object.values(k.pitches)[0] || null;
+    }
+
+    function renderCVPitch() {
+      const p = getActivePitch();
+      if (!p) return;
+      document.getElementById('cv-pitch-title').textContent = p.title || 'تقديم نفسي';
+      document.getElementById('cv-anchors').innerHTML = (p.anchors || [])
+        .map((a, i) => `<li><span class="num font-semibold" style="color:var(--fp-primary)">${i + 1}.</span> ${escHtml(a)}</li>`).join('');
+      const txtEl = document.getElementById('cv-pitch-text');
+      txtEl.textContent = p.text || '';
+      txtEl.classList.toggle('blur-ear', cvBlur);
+      document.getElementById('cv-blur-tog').textContent = cvBlur ? 'إظهار النص' : 'إخفاء النص للتمرين';
+      cvLeft = cvDur === 's30' ? 30 : cvDur === 's90' ? 90 : 60;
+      document.getElementById('cv-timer').textContent = fmtT(cvLeft);
+      document.getElementById('cv-tgo').textContent = 'بدء المؤقت';
+    }
+
+    function renderCVKit() {
+      const k = state.interviewKit;
+      const hasKit = Boolean(k && k.pitches);
+      document.getElementById('cv-empty').classList.toggle('hidden', hasKit);
+      document.getElementById('cv-loaded').classList.toggle('hidden', !hasKit);
+      if (!hasKit) return;
+
+      document.getElementById('cv-headline').textContent = k.headline || '';
+      renderCVPitch();
+
+      // Render personal STAR stories
+      const sb = document.getElementById('cv-stories');
+      sb.innerHTML = '';
+      (k.stories || []).forEach(st => {
+        const c = document.createElement('div');
+        c.className = 'panel p-4 space-y-2.5';
+        c.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs muted">
+            <span class="font-semibold" style="color:var(--fp-primary)">${escHtml(st.tag || 'STAR')}</span>
+            <button type="button" class="cv-train ctrl" style="min-height:36px; padding:4px 10px; font-size:12px;">تدرّب في 3/2/1</button>
+          </div>
+          <div class="text-sm font-semibold">${escHtml(st.title || '')}</div>
+          <div class="text-xs ltr space-y-1 muted leading-relaxed">
+            <div><strong style="color:var(--fp-fg)">S:</strong> ${escHtml(st.s || '')}</div>
+            <div><strong style="color:var(--fp-fg)">T:</strong> ${escHtml(st.t || '')}</div>
+            <div><strong style="color:var(--fp-fg)">A:</strong> ${escHtml(st.a || '')}</div>
+            <div><strong style="color:var(--fp-fg)">R:</strong> ${escHtml(st.r || '')}</div>
+          </div>
+        `;
+        c.querySelector('.cv-train').addEventListener('click', () => {
+          arCur = { id: 'cv_' + Date.now(), badge: 'قصتي (CV · STAR)', q: st.q || st.title, chips: [st.s?.slice(0, 40) || 'Context...', st.a?.slice(0, 40) || 'Action...', st.r?.slice(0, 40) || 'Result...'] };
+          arTotal = 120; arLeft = 120;
+          document.querySelectorAll('.lab-sub').forEach(x => x.setAttribute('aria-pressed', x.dataset.sub === 'arena' ? 'true' : 'false'));
+          ['pairs', 'arena', 'nofreeze', 'cv'].forEach(s => document.getElementById('subp-' + s).classList.toggle('hidden', s !== 'arena'));
+          document.querySelectorAll('.ar-rnd').forEach(x => x.setAttribute('data-active', x.dataset.s === '120' ? 'true' : 'false'));
+          renderArena();
+          toast('تم تجهيز قصتك في مؤقت 2 دقيقة');
+        });
+        sb.appendChild(c);
+      });
+
+      // Render tough CV follow-up Q&As
+      const fb = document.getElementById('cv-followups');
+      fb.innerHTML = '';
+      (k.followups || []).forEach(fu => {
+        const c = document.createElement('div');
+        c.className = 'panel p-4 space-y-2.5';
+        c.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-sm font-medium ltr leading-relaxed flex-1">${escHtml(fu.q || '')}</div>
+            <button type="button" class="fu-tog ctrl shrink-0" style="min-height:36px; padding:4px 10px; font-size:12px;">الإطار المقترح</button>
+          </div>
+          <div class="fu-ans hidden inset p-3.5 space-y-2">
+            <p class="ltr text-xs leading-relaxed">${escHtml(fu.a || '')}</p>
+            <button type="button" class="fu-say ctrl" style="min-height:36px; padding:4px 10px; font-size:12px;">استمع للإجابة</button>
+          </div>
+        `;
+        c.querySelector('.fu-tog').addEventListener('click', () => c.querySelector('.fu-ans').classList.toggle('hidden'));
+        c.querySelector('.fu-say').addEventListener('click', () => speak(fu.a || '', 0.92));
+        fb.appendChild(c);
+      });
+    }
+
+    function importCVJson(rawStr) {
+      const parsed = JSON.parse(String(rawStr || '').trim());
+      if (!parsed || typeof parsed !== 'object' || !parsed.pitches) throw new Error('invalid');
+      state.interviewKit = parsed;
+      saveS();
+      renderCVKit();
+      toast('تم حفظ ملف الإنترفيو محليا على جهازك');
+    }
+
+    document.getElementById('cv-import-btn').addEventListener('click', () => {
+      try {
+        importCVJson(document.getElementById('cv-json-inp').value);
+        document.getElementById('cv-json-inp').value = '';
+      } catch { toast('صيغة JSON غير صالحة — تأكد من نسخ الكود كاملا'); }
+    });
+    document.querySelectorAll('.cv-dur').forEach(b => b.addEventListener('click', () => {
+      if (cvInt) { clearInterval(cvInt); cvInt = null; }
+      cvDur = b.dataset.d;
+      document.querySelectorAll('.cv-dur').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      renderCVPitch();
+    }));
+    document.getElementById('cv-blur-tog').addEventListener('click', () => {
+      cvBlur = !cvBlur;
+      document.getElementById('cv-pitch-text').classList.toggle('blur-ear', cvBlur);
+      document.getElementById('cv-blur-tog').textContent = cvBlur ? 'إظهار النص' : 'إخفاء النص للتمرين';
+    });
+    document.getElementById('cv-play').addEventListener('click', () => { const p = getActivePitch(); if (p) speak(p.text, 0.94); });
+    document.getElementById('cv-slow').addEventListener('click', () => { const p = getActivePitch(); if (p) speak(p.text, 0.80); });
+    bindRec('cv-rec', 'cv-rec-out', () => 'تقديمي (' + cvDur.replace('s', '') + 'ث)');
+    document.getElementById('cv-tgo').addEventListener('click', () => {
+      const btn = document.getElementById('cv-tgo');
+      if (cvInt) { clearInterval(cvInt); cvInt = null; btn.textContent = 'متابعة'; return; }
+      const total = cvDur === 's30' ? 30 : cvDur === 's90' ? 90 : 60;
+      if (cvLeft <= 0) cvLeft = total;
+      cvEndAt = Date.now() + cvLeft * 1000;
+      btn.textContent = 'إيقاف';
+      cvInt = setInterval(() => {
+        cvLeft = Math.max(0, Math.ceil((cvEndAt - Date.now()) / 1000));
+        document.getElementById('cv-timer').textContent = fmtT(cvLeft);
+        if (cvLeft <= 0) {
+          clearInterval(cvInt); cvInt = null; btn.textContent = 'إعادة';
+          speak('Time is up.', 1);
+        }
+      }, 250);
+    });
+    document.getElementById('cv-edit-tog').addEventListener('click', () => {
+      const box = document.getElementById('cv-edit-box');
+      const hidden = box.classList.toggle('hidden');
+      if (!hidden && state.interviewKit) document.getElementById('cv-edit-inp').value = JSON.stringify(state.interviewKit, null, 2);
+    });
+    document.getElementById('cv-edit-save').addEventListener('click', () => {
+      try {
+        importCVJson(document.getElementById('cv-edit-inp').value);
+        document.getElementById('cv-edit-box').classList.add('hidden');
+      } catch { toast('صيغة JSON غير صالحة'); }
+    });
+    document.getElementById('cv-clear').addEventListener('click', () => {
+      if (!window.confirm('حذف ملف الإنترفيو الشخصي من هذا الجهاز؟')) return;
+      state.interviewKit = null;
+      saveS(); renderCVKit();
+      toast('تم حذف الملف من هذا الجهاز');
+    });
+
     // ==================== PWA SERVICE WORKER & STORAGE PERSISTENCE ====================
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -4422,6 +4674,7 @@ Start now with Question 1.`
     populateArenaSelect();
     renderArena();
     renderNF();
+    renderCVKit();
     renderPrompts();
     openRoom('home');
   </script>
