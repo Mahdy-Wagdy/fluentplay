@@ -12,8 +12,32 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF8F4' font-family='system-ui,sans-serif' font-size='28' font-weight='600'%3EFP%3C/text%3E%3Cline x1='16' y1='49' x2='48' y2='49' stroke='%233B82F6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preload" href="./fonts/SomarSans-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="./fonts/SomarSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
+    @font-face {
+      font-family: "Somar Sans";
+      src: url("./fonts/SomarSans-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Somar Sans";
+      src: url("./fonts/SomarSans-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Somar Sans";
+      src: url("./fonts/SomarSans-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* Semantic tokens: inherit host theme inside Antigravity, fall back cleanly on standalone phone/desktop */
     :root {
       --fp-bg: var(--background, #FAF8F4);
@@ -50,7 +74,7 @@
       padding: 0;
       background: var(--fp-bg);
       color: var(--fp-fg);
-      font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+      font-family: "Somar Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       font-weight: 400;
       line-height: 1.7;
       letter-spacing: 0;
@@ -82,7 +106,7 @@
     .ltr {
       direction: ltr;
       unicode-bidi: isolate;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Somar Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       letter-spacing: 0;
     }
     .num {

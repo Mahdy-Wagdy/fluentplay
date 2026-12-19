@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluentplay-v9-autopilot';
+const CACHE_NAME = 'fluentplay-v10-somar';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,10 @@ const ASSETS = [
   './icon.svg',
   './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './fonts/SomarSans-Regular.ttf',
+  './fonts/SomarSans-Medium.ttf',
+  './fonts/SomarSans-SemiBold.ttf'
 ];
 
 self.addEventListener('install', event => {
