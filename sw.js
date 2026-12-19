@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluentplay-v13-interview-kit';
+const CACHE_NAME = 'fluentplay-v13-spec-additions';
 const ASSETS = [
   './',
   './index.html',

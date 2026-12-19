@@ -17,12 +17,14 @@ Personal, distraction-free English speaking and sentence-immersion PWA (B1 → C
 
 ## Rebuilding the inlined CSS
 Tailwind utilities are prebuilt and inlined in `index.html` (`<style id="tw">`) so the app renders offline.
-If you add or change Tailwind classes, rebuild and replace the contents of that `<style>` tag:
+After adding or changing Tailwind classes, rebuild (needs Node; downloads tailwindcss@3 via npx):
 
 ```bash
-npm i -D tailwindcss@3
-sed '/const OXFORD_RAW/d' index.html > /tmp/tw-content.html   # skip the 650 KB data line
-echo 'module.exports={content:["/tmp/tw-content.html"]}' > tailwind.config.js
-printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/tw-in.css
-npx tailwindcss -c tailwind.config.js -i /tmp/tw-in.css -o /tmp/tw-out.css --minify
+node tools/build-css.mjs
+```
+
+To check that nothing is missing, without writing anything (exits 1 if a class has no CSS):
+
+```bash
+node tools/build-css.mjs --check
 ```
