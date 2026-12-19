@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluentplay-v10-somar';
+const CACHE_NAME = 'fluentplay-v11-audio';
 const ASSETS = [
   './',
   './index.html',

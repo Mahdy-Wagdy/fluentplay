@@ -2174,11 +2174,31 @@ Start now with Question 1.`
         || enVoices[0];
     }
 
-    let wordAudioEl = null;
+    const wordAudioEl = new Audio();
+    wordAudioEl.playsInline = true;
+    wordAudioEl.preload = 'auto';
     const dictAudioCache = new Map();
+    const dictFetching = new Set();
+
+    function prefetchWordAudio(word) {
+      const clean = String(word || '').trim();
+      if (!clean || clean.includes(' ') || !navigator.onLine) return;
+      const key = clean.toLowerCase();
+      if (dictAudioCache.has(key) || dictFetching.has(key)) return;
+      dictFetching.add(key);
+      fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          const phs = (data?.[0]?.phonetics || []).map(p => p.audio).filter(Boolean);
+          const mp3 = phs.find(u => /-us\.mp3/i.test(u)) || phs[0] || '';
+          dictAudioCache.set(key, mp3);
+        })
+        .catch(() => { dictAudioCache.set(key, ''); })
+        .finally(() => { dictFetching.delete(key); });
+    }
 
     function speak(txt, rate = 0.94, opts = {}) {
-      if (wordAudioEl) { try { wordAudioEl.pause(); } catch {} }
+      try { wordAudioEl.pause(); } catch {}
       if (!('speechSynthesis' in window)) {
         toast('النطق التلقائي غير مدعوم في هذا المتصفح');
         if (opts.onEnd) opts.onEnd();
@@ -2187,8 +2207,12 @@ Start now with Question 1.`
       const clean = String(txt || '').replace(/\s+/g, ' ').trim();
       if (!clean) { if (opts.onEnd) opts.onEnd(); return; }
 
-      try { window.speechSynthesis.cancel(); } catch {}
-      try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch {}
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      } catch {}
 
       const u = new SpeechSynthesisUtterance(clean);
       const v = pickEnVoice(Boolean(opts.varied));
@@ -2205,52 +2229,30 @@ Start now with Question 1.`
       try { window.speechSynthesis.speak(u); } catch { if (opts.onEnd) opts.onEnd(); }
     }
 
-    // Play authentic human native pronunciation MP3 when online (instant iPhone fallback to local TTS)
-    async function playWordAudio(word) {
+    // 100% synchronous on tap (never loses iOS Safari user-gesture token!)
+    function playWordAudio(word) {
       const clean = String(word || '').trim();
       if (!clean) return;
-      // Multi-word phrase or offline -> speak synchronously immediately
       if (clean.includes(' ') || !navigator.onLine) {
         speak(clean, 0.9);
         return;
       }
       const key = clean.toLowerCase();
-      if (dictAudioCache.has(key)) {
-        const url = dictAudioCache.get(key);
-        if (url) {
-          try {
-            window.speechSynthesis?.cancel();
-            if (!wordAudioEl) { wordAudioEl = new Audio(); wordAudioEl.playsInline = true; }
-            wordAudioEl.src = url;
-            await wordAudioEl.play();
-            return;
-          } catch {}
-        }
-        speak(clean, 0.9);
-        return;
+      const cachedUrl = dictAudioCache.get(key);
+      if (cachedUrl) {
+        try {
+          if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending) window.speechSynthesis.cancel();
+          wordAudioEl.pause();
+          wordAudioEl.src = cachedUrl;
+          wordAudioEl.currentTime = 0;
+          const p = wordAudioEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => speak(clean, 0.9));
+          return;
+        } catch {}
       }
-      // First tap: fetch native human MP3; if not found or blocked on iOS autoplay, fall back to TTS
-      try {
-        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
-        if (res.ok) {
-          const data = await res.json();
-          const phs = (data?.[0]?.phonetics || []).map(p => p.audio).filter(Boolean);
-          const mp3 = phs.find(u => /-us\.mp3/i.test(u)) || phs[0] || '';
-          dictAudioCache.set(key, mp3);
-          if (mp3) {
-            window.speechSynthesis?.cancel();
-            if (!wordAudioEl) { wordAudioEl = new Audio(); wordAudioEl.playsInline = true; }
-            wordAudioEl.src = mp3;
-            await wordAudioEl.play();
-            return;
-          }
-        } else {
-          dictAudioCache.set(key, '');
-        }
-      } catch {
-        dictAudioCache.set(key, '');
-      }
+      // Instant synchronous playback on Tap #1 + prefetch human MP3 in background for replays
       speak(clean, 0.9);
+      prefetchWordAudio(clean);
     }
 
     // Irregular verb/noun stem lookup for accurate highlighting & cloze
@@ -2790,6 +2792,7 @@ Start now with Question 1.`
       document.getElementById('s1-lvl').textContent = p.level === 'CUSTOM' ? 'كلماتي' : p.level;
       document.getElementById('s1-ipa').textContent = p.ipa || '';
       document.getElementById('s1-word').textContent = p.word;
+      prefetchWordAudio(p.word);
       document.getElementById('s1-ar').textContent = p.ar;
       document.getElementById('s1-tip').textContent = p.tip;
       renderStep1Sentence();
@@ -4070,6 +4073,7 @@ Start now with Question 1.`
       if (!pair) { enterSessionPhase2(); return; }
       sp1Target = Math.random() < 0.5 ? 'a' : 'b';
       sp1Done = false;
+      prefetchWordAudio(sp1Target === 'a' ? pair.a : pair.b);
       setRunnerView('run-p1', 'المرحلة 1 من 4 · تسخين الأذن', `${sp1Idx + 1} / ${sp1Queue.length}`, Math.round((sp1Idx / 12) * 100) + 8);
       document.getElementById('rp1-a').textContent = pair.a;
       document.getElementById('rp1-b').textContent = pair.b;
@@ -4111,6 +4115,7 @@ Start now with Question 1.`
       const item = sp2Queue[sp2Idx];
       if (!item) { enterSessionPhase3(); return; }
       const [w, lvl, pos, ipa, def, ex] = item.row;
+      prefetchWordAudio(w);
       const pr = state.oxProgress[wKey(item.row)];
       const pct = 25 + Math.round((sp2Idx / sp2Queue.length) * 35);
       setRunnerView('run-p2', 'المرحلة 2 من 4 · تثبيت قبل النسيان', `${sp2Idx + 1} / ${sp2Queue.length}`, pct);
