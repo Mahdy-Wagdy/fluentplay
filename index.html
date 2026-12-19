@@ -520,7 +520,7 @@
         <div id="hm-bak-nudge" class="hidden inset p-4 space-y-2.5">
           <div class="text-sm">كل تقدمك محفوظ على الموبايل بس. لو مسحت أيقونة التطبيق بيضيع كله — خد نسخة احتياطية (مرة كل أسبوع).</div>
           <div class="flex flex-wrap gap-2">
-            <button id="hm-bak-go" class="btn-primary">تنزيل نسخة احتياطية</button>
+            <button id="hm-bak-go" class="btn-primary">نسخ نسخة احتياطية (الصقها في Notes)</button>
             <button id="hm-bak-later" class="ctrl">بعدين</button>
           </div>
         </div>
@@ -605,7 +605,7 @@
           <p id="rp2-sent" class="ltr text-xl sm:text-2xl leading-relaxed"></p>
           <p id="rp2-hint" class="hidden ltr text-sm muted"></p>
           <div id="rp2-ask" class="flex items-center gap-2 max-w-md mx-auto">
-            <input id="rp2-inp" dir="ltr" class="field ltr flex-1" placeholder="Type it, or tap the keyboard mic 🎤" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+            <input id="rp2-inp" dir="ltr" class="field ltr flex-1" placeholder="Type it, or tap the keyboard mic" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
             <button id="rp2-check" class="btn-primary shrink-0">تحقق</button>
           </div>
           <p id="rp2-msg" class="hidden text-sm font-medium"></p>
@@ -657,7 +657,7 @@
           </div>
           <div id="rp4-rec-out" class="space-y-2"></div>
           <div id="rp4-chips" class="flex flex-wrap gap-2"></div>
-          <textarea id="rp4-txt" rows="2" dir="ltr" class="field ltr" placeholder="Tap the keyboard mic 🎤 and repeat your last round, to measure speed & fillers..."></textarea>
+          <textarea id="rp4-txt" rows="2" dir="ltr" class="field ltr" placeholder="Tap the keyboard mic and repeat your last round, to measure speed & fillers..."></textarea>
           <div id="rp4-metrics" class="hidden inset p-3.5 text-xs space-y-1"></div>
           <div class="flex flex-wrap gap-2">
             <button id="rp4-measure" class="ctrl">احسب سرعتي والحشو</button>
@@ -4677,7 +4677,7 @@ Start now with Question 1.`
 
     // Nation's 4/3/2: the SAME answer three times with less time each round → fluency, not new content
     const SP4_ROUNDS = [90, 60, 45];
-    let sp4Round = 0, sp4SpokenSec = 0, sp4StoryKey = null;
+    let sp4Round = 0, sp4SpokenSec = 0, sp4SpokenRound = 1, sp4StoryKey = null;
 
     function storyKey(st, i) { return String(st.title || st.q || ('story_' + i)); }
     function daysUntilInterview() {
@@ -4718,7 +4718,7 @@ Start now with Question 1.`
     function enterSessionPhase4() {
       sessionPhase = 4;
       sp4Prompt = pickPhase4Prompt();
-      sp4Round = 0; sp4SpokenSec = 0;
+      sp4Round = 0; sp4SpokenSec = 0; sp4SpokenRound = 1;
       sp4Left = SP4_ROUNDS[0];
       clearRecContainer('rp4-rec-out');
       document.getElementById('rp4-txt').value = '';
@@ -4753,7 +4753,10 @@ Start now with Question 1.`
     document.getElementById('hm-promo-later').addEventListener('click', () => {
       state.promoSnoozeUntil = Date.now() + 7 * DAY_MS; saveS(); renderHome();
     });
-    document.getElementById('hm-bak-go').addEventListener('click', () => document.getElementById('bak-exp').click());
+    document.getElementById('hm-bak-go').addEventListener('click', () => {
+      document.getElementById('bak-copy').click();
+      renderHome();
+    });
     document.getElementById('hm-bak-later').addEventListener('click', () => {
       state.backupSnoozeDay = localToday(); saveS(); renderHome();
     });
@@ -4831,6 +4834,7 @@ Start now with Question 1.`
       rp4Int = setInterval(() => {
         sp4Left = Math.max(0, Math.ceil((sp4EndAt - Date.now()) / 1000));
         sp4SpokenSec = SP4_ROUNDS[sp4Round] - sp4Left;
+        sp4SpokenRound = sp4Round + 1;
         document.getElementById('rp4-time').textContent = fmtT(sp4Left);
         if (sp4Left <= 0) {
           clearInterval(rp4Int); rp4Int = null;
@@ -4866,7 +4870,7 @@ Start now with Question 1.`
       const min = sp4SpokenSec / 60;
       const wpm = Math.round(wc / min);
       const fpm = +(fillers / min).toFixed(1);
-      state.speakLog.push({ t: Date.now(), day: localToday(), wpm, fpm, wc, sec: sp4SpokenSec, round: sp4Round + 1 });
+      state.speakLog.push({ t: Date.now(), day: localToday(), wpm, fpm, wc, sec: sp4SpokenSec, round: sp4SpokenRound });
       if (state.speakLog.length > 200) state.speakLog = state.speakLog.slice(-200);
       saveS();
       const verdict = wpm < 110 ? 'أبطأ من مدى الإنترفيو (115–145)' : wpm > 155 ? 'أسرع من اللازم — خد وقفات قصيرة' : 'في المدى المناسب للإنترفيو';
