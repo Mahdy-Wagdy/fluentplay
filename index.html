@@ -403,27 +403,30 @@
 
   <!-- TOP HEADER -->
   <header class="app-header">
-    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 shrink-0">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <span class="text-base font-semibold ltr">FluentPlay</span>
-        <span class="text-xs muted hidden sm:inline">B1 → C1</span>
+        <span id="hdr-lvl" class="text-[11px] font-mono px-1.5 py-0.5 rounded ltr" style="background:var(--fp-sec); color:var(--fp-primary);">B2</span>
       </div>
 
       <nav class="desktop-nav" role="tablist" aria-label="أقسام التطبيق">
-        <button class="top-tab" data-room="round" role="tab" aria-selected="true">الجولة</button>
-        <button class="top-tab" data-room="vault" role="tab" aria-selected="false">الجمل</button>
+        <button class="top-tab" data-room="round" role="tab" aria-selected="true">التدريب</button>
+        <button class="top-tab" data-room="vault" role="tab" aria-selected="false">المراجعة</button>
         <button class="top-tab" data-room="today" role="tab" aria-selected="false">الخريطة</button>
         <button class="top-tab" data-room="lab" role="tab" aria-selected="false">النطق والإنترفيو</button>
         <button class="top-tab" data-room="ai" role="tab" aria-selected="false">المدرب</button>
       </nav>
 
-      <div class="flex items-center gap-3 text-xs muted shrink-0">
+      <div class="flex items-center gap-2 text-xs muted shrink-0">
+        <button id="hdr-add-word" class="ctrl" style="min-height:36px; padding:4px 10px; font-size:12px;">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>حفظ كلمة</span>
+        </button>
         <span title="أيام الالتزام" class="inline-flex items-center gap-1">
           <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 3c.5 4.5-3 6.5-3 10a4 4 0 0 0 8 0c0-2.2-1.2-3.9-2.2-5.4-.2 1.4-1 2.2-1.8 2.4.5-2.1.2-4.6-1-7z"/></svg>
           <span id="hdr-streak" class="num">0</span>
         </span>
-        <span class="opacity-30">·</span>
-        <span id="hdr-xp" class="num font-medium" style="color:var(--fp-fg)">0 XP</span>
+        <span id="hdr-xp" class="num font-medium hidden sm:inline" style="color:var(--fp-fg)">0 XP</span>
       </div>
     </div>
   </header>
@@ -431,7 +434,28 @@
   <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
 
     <!-- ==================== ROOM 1: GUIDED 5-STEP ROUND ==================== -->
-    <section id="room-round" class="space-y-5">
+    <section id="room-round" class="space-y-4">
+      <!-- Level Progression Bar (B1 -> B2 -> C1 -> Custom) + Guide -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="اختيار المستوى">
+          <button class="r-lvl ctrl ltr" data-l="B1" style="min-height:38px; padding:5px 12px;">B1</button>
+          <button class="r-lvl ctrl ltr" data-l="B2" data-active="true" style="min-height:38px; padding:5px 12px;">B2</button>
+          <button class="r-lvl ctrl ltr" data-l="C1" style="min-height:38px; padding:5px 12px;">C1</button>
+          <button class="r-lvl ctrl" data-l="CUSTOM" style="min-height:38px; padding:5px 12px;">كلماتي</button>
+        </div>
+        <button id="r-help-tog" class="ctrl" style="min-height:38px; padding:5px 12px; font-size:12px;">كيف يعمل التطبيق؟</button>
+      </div>
+
+      <!-- Quiet Collapsible Plain-Arabic Guide -->
+      <div id="r-help-box" class="hidden inset p-4 text-xs space-y-2 leading-relaxed">
+        <div class="font-semibold text-sm">خريطة سريعة (دون تعقيد)</div>
+        <div><strong>1. اختار مستواك فوق:</strong> ابدأ بـ <span class="ltr font-medium">B2</span> (الأهم للإنترفيو والطلاقة اليومية)، ولما تحس إنه بقى سهل انقل لـ <span class="ltr font-medium">C1</span>.</div>
+        <div><strong>2. قسم التدريب (هنا):</strong> بتمسك كلمة واحدة في 5 خطوات (تسمع نطقها في جملة ← تقلّدها ← تترجمها ← تربط جملتين ← محادثة سريعة).</div>
+        <div><strong>3. قسم المراجعة:</strong> لمراجعة عشرات الجمل بسرعة كل يوم بنظام التكرار المتباعد (<span class="ltr">FSRS-6</span>) أو بالسمع في المواصلات.</div>
+        <div><strong>4. زرار (+ حفظ كلمة) فوق:</strong> أي كلمة جديدة تقابلك في مسلسل أو شغل اكتبها هناك، التطبيق هيجيبلك نطقها ومعناها وجملتها تلقائيا ويحفظها في "كلماتي".</div>
+      </div>
+
+      <!-- Clean Word Picker + Single Next Word Button -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div class="flex items-center gap-2 min-w-0 sm:flex-1">
           <select id="r-select" aria-label="اختيار الكلمة" class="field ltr flex-1 min-w-0" style="max-width:100%;"></select>
@@ -440,10 +464,7 @@
             <span id="r-mtxt">جديدة</span>
           </span>
         </div>
-        <div class="flex items-center gap-2 flex-wrap shrink-0">
-          <button id="r-rand-adv" class="ctrl flex-1 sm:flex-none">كلمة متقدمة أخرى</button>
-          <button id="r-rand-ox" class="ctrl flex-1 sm:flex-none">من مكتبة أكسفورد</button>
-        </div>
+        <button id="r-next-word" class="btn-primary shrink-0 w-full sm:w-auto">كلمة تالية في هذا المستوى</button>
       </div>
 
       <!-- 5-Step Rail -->
@@ -477,7 +498,10 @@
               <span>·</span>
               <span id="s1-ipa" class="font-mono"></span>
             </div>
-            <h1 id="s1-word" class="text-3xl sm:text-4xl font-semibold ltr text-center" style="letter-spacing:-0.01em"></h1>
+            <button id="s1-word-btn" type="button" class="inline-flex items-center justify-center gap-2.5 mx-auto px-3 py-1 rounded-xl cursor-pointer" style="background:transparent; border:none; color:var(--fp-fg);" aria-label="سماع نطق الكلمة">
+              <h1 id="s1-word" class="text-3xl sm:text-4xl font-semibold ltr text-center" style="letter-spacing:-0.01em"></h1>
+              <svg class="ic" style="color:var(--fp-primary); width:22px; height:22px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
           </div>
 
           <div class="inset p-5 sm:p-6 space-y-3">
@@ -489,17 +513,21 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <button id="s1-play-sent" class="btn-primary">
+            <button id="s1-play-word" class="btn-primary">
+              <svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>نطق الكلمة</span>
+            </button>
+            <button id="s1-play-sent" class="ctrl">
               <svg class="ic" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               <span>استمع للجملة</span>
             </button>
-            <button id="s1-play-word" class="ctrl">نطق الكلمة</button>
             <button id="s1-slow" class="ctrl"><span>بطيء</span><span class="num text-xs muted">0.75x</span></button>
             <button id="s1-rec" class="ctrl">
               <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
               <span class="rec-lbl">تسجيل صوتك</span>
             </button>
           </div>
+          <p id="ios-audio-tip" class="hidden text-center text-[11px] muted">على الآيفون: تأكد أن وضع الصامت (Silent) مقفول وارفع الصوت لسماع النطق.</p>
           <div id="s1-rec-out" class="space-y-2"></div>
 
           <div class="flex flex-wrap justify-center gap-2 pt-1">
@@ -685,11 +713,11 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button class="vx-lvl ctrl" data-l="ALL" data-active="true">الكل</button>
           <button class="vx-lvl ctrl ltr" data-l="B1">B1</button>
-          <button class="vx-lvl ctrl ltr" data-l="B2">B2</button>
+          <button class="vx-lvl ctrl ltr" data-l="B2" data-active="true">B2</button>
           <button class="vx-lvl ctrl ltr" data-l="C1">C1</button>
           <button class="vx-lvl ctrl" data-l="CUSTOM">كلماتي</button>
+          <button class="vx-lvl ctrl" data-l="ALL">الكل</button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="vx-clean-tog" class="ctrl" data-active="true">جمل كاملة فقط</button>
@@ -1097,11 +1125,11 @@
   <nav class="mobile-nav" role="tablist" aria-label="التنقل السفلي">
     <button class="mob-tab" data-room="round" role="tab" aria-selected="true">
       <svg class="ic ic-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-      <span>الجولة</span>
+      <span>التدريب</span>
     </button>
     <button class="mob-tab" data-room="vault" role="tab" aria-selected="false">
       <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span>الجمل</span>
+      <span>المراجعة</span>
     </button>
     <button class="mob-tab" data-room="today" role="tab" aria-selected="false">
       <svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1116,6 +1144,51 @@
       <span>المدرب</span>
     </button>
   </nav>
+
+  <!-- QUICK-SAVE NEW WORD MODAL (Accessible from anywhere on iPhone) -->
+  <div id="qm-overlay" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4" style="background:color-mix(in srgb, var(--fp-fg) 45%, transparent);">
+    <div class="panel w-full max-w-lg p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base font-semibold">حفظ كلمة جديدة في كلماتي</h2>
+        <button id="qm-close" type="button" class="ctrl" style="min-height:36px; padding:4px 10px; font-size:12px;">إغلاق</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex gap-2">
+          <input id="qm-word" dir="ltr" class="field ltr flex-1" placeholder="Type any word (e.g. encounter)" autocomplete="off" />
+          <button id="qm-say" type="button" class="ctrl shrink-0" aria-label="سماع النطق">
+            <svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>اسمع</span>
+          </button>
+        </div>
+
+        <div id="qm-match" class="hidden inset p-3 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold" style="color:var(--fp-primary)">موجودة في قاموس أكسفورد — تم ملء البيانات تلقائيا</span>
+            <span id="qm-match-meta" class="ltr font-mono muted"></span>
+          </div>
+        </div>
+
+        <input id="qm-ex" dir="ltr" class="field ltr" placeholder="Full sentence containing the word (auto-filled if in Oxford)..." />
+        <input id="qm-def" class="field" placeholder="المعنى بالعربي أو بالإنجليزي" />
+        <select id="qm-src" class="field" aria-label="المصدر">
+          <option value="Netflix">المصدر: Netflix</option>
+          <option value="OSN+">المصدر: OSN+</option>
+          <option value="Prime">المصدر: Prime Video</option>
+          <option value="YouTube">المصدر: YouTube</option>
+          <option value="Spotify">المصدر: Spotify</option>
+          <option value="Book">المصدر: كتاب</option>
+          <option value="Interview">المصدر: إنترفيو</option>
+          <option value="General">المصدر: عام</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button id="qm-save" type="button" class="btn-primary flex-1">حفظ في كلماتي</button>
+        <button id="qm-save-go" type="button" class="ctrl flex-1">حفظ وتدريب الآن</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1439,6 +1512,111 @@
           { ai: "How can you tell in five minutes whether a teammate takes real ownership?", chips: ['follow through', 'proactive', 'solutions'] },
           { ai: "Summarize why ownership matters so much in remote or fast-paced teams.", chips: ['trust', 'autonomy', 'reliable'] }
         ]
+      },
+      {
+        id: 'fp16', level: 'B2', word: 'encounter', ipa: '/ɪnˈkaʊn.tər/', ar: 'يواجه أو يصادف مشكلة أو موقفا بشكل غير متوقع',
+        tip: 'التشديد في المقطع الثاني: in-KOWN-ter',
+        example: "We encountered a few unexpected difficulties during the first week of the project.",
+        shadow: "Whenever you start a new role, you are bound to encounter a few unexpected problems. What interviewers care about is how calmly you diagnose them.",
+        transAr: 'واجهنا عدة صعوبات غير متوقعة في الأسبوع الأول من المشروع',
+        transHint: ['encountered', 'unexpected difficulties'],
+        transEn: 'We encountered several unexpected difficulties during the first week of the project.',
+        combRule: 'Time · while + ing', combDesc: 'استخدم while + ing لربط اللحظة التي قابلت فيها المشكلة.', combEx: 'While testing the report, we encountered a data mismatch.',
+        combS1: 'We were migrating the dashboard.', combS1Ar: 'كنا ننقل لوحة البيانات.',
+        combS2: 'We encountered a minor issue with the dates.', combS2Ar: 'صادفنا مشكلة بسيطة في التواريخ.',
+        combHint: 'While migrating', combModel: 'While migrating the dashboard, we encountered a minor issue with the dates.',
+        convGoal: 'وصف مشكلة صادفتها في الشغل وكيف تعاملت معها',
+        convTurns: [
+          { ai: "What is a tricky problem you encountered at work recently?", chips: ['encountered', 'unexpected', 'figured out'] },
+          { ai: "How did you react the moment you encountered it?", chips: ['paused', 'checked', 'clarified'] },
+          { ai: "Do you prefer solving issues you encounter alone first or asking quickly?", chips: ['depends', 'fifteen minutes', 'context'] },
+          { ai: "What common issue do you encounter when speaking English fast?", chips: ['blank out', 'vocabulary', 'pace'] },
+          { ai: "Summarize one lesson from a tough challenge you encountered.", chips: ['prepared', 'next time', 'calm'] }
+        ]
+      },
+      {
+        id: 'fp17', level: 'B2', word: 'clarify', ipa: '/ˈklær.ə.faɪ/', ar: 'يوضّح نقطة غامضة أو يزيل أي لبس',
+        tip: 'التشديد في الأول: KLAR-uh-fy',
+        example: "Could you clarify what the main priority is for this week?",
+        shadow: "Never feel shy about asking a quick question to clarify expectations. Two minutes of clarity on Monday can save ten hours of wrong work by Thursday.",
+        transAr: 'هل يمكنك توضيح الأولوية الأساسية لهذا الأسبوع قبل أن نبدأ',
+        transHint: ['clarify', 'main priority'],
+        transEn: 'Could you clarify the main priority for this week before we start?',
+        combRule: 'Purpose · just to clarify', combDesc: 'ابدأ بـ Just to clarify لتلخيص فهمك بأدب في الاجتماعات والإنترفيو.', combEx: 'Just to clarify, are we aiming for Friday morning?',
+        combS1: 'I asked two quick questions on the call.', combS1Ar: 'سألت سؤالين سريعين في المكالمة.',
+        combS2: 'I wanted to clarify the exact deadline.', combS2Ar: 'أردت توضيح موعد التسليم بدقة.',
+        combHint: 'to clarify', combModel: 'I asked two quick questions on the call to clarify the exact deadline.',
+        convGoal: 'طلب التوضيح بأدب وثقة في المكالمات والإنترفيو',
+        convTurns: [
+          { ai: "In an interview, what would you say if you need the interviewer to clarify a question?", chips: ['just to clarify', 'do you mean', 'make sure'] },
+          { ai: "Why do people sometimes skip clarifying a brief even when they are unsure?", chips: ['hesitant', 'assume', 'later'] },
+          { ai: "Give me a natural sentence to clarify a deadline with a client.", chips: ['confirm', 'clarify', 'by Thursday'] },
+          { ai: "Has clarifying one small detail ever saved you hours of work?", chips: ['definitely', 'turned out', 'aligned'] },
+          { ai: "What is your favorite polite phrase to clarify something in English?", chips: ['just to be sure', 'in other words', 'clarify'] }
+        ]
+      },
+      {
+        id: 'fp18', level: 'B1', word: 'figure out', ipa: '/ˈfɪɡ.jər aʊt/', ar: 'يكتشف الحل أو يفهم كيف يعمل شيء ما',
+        tip: 'نطق متصل طبيعي: FIG-yer-out',
+        example: "It took me an hour to figure out why the numbers didn't match.",
+        shadow: "Whenever something stops working, I break it into small pieces until I figure out what caused it. You rarely need to know everything upfront.",
+        transAr: 'استغرق الأمر ساعة حتى أكتشف سبب عدم تطابق الأرقام',
+        transHint: ['figure out', "didn't match"],
+        transEn: "It took me an hour to figure out why the numbers didn't match.",
+        combRule: 'Result · until', combDesc: 'Until لربط المحاولة بلحظة الوصول للحل.', combEx: 'We tested three ideas until we figured out the cleanest fix.',
+        combS1: 'I reviewed the file line by line.', combS1Ar: 'راجعت الملف سطرا بسطر.',
+        combS2: 'I finally figured out the root cause.', combS2Ar: 'اكتشفت أخيرا السبب الحقيقي.',
+        combHint: 'until I finally figured out', combModel: 'I reviewed the file line by line until I finally figured out the root cause.',
+        convGoal: 'الحديث عن شيء تعلمته أو اكتشفت حله بنفسك',
+        convTurns: [
+          { ai: "What is something tricky you had to figure out on your own?", chips: ['figure out', 'step by step', 'finally'] },
+          { ai: "How do you usually figure out a new word you hear in a show?", chips: ['context', 'replay', 'save it'] },
+          { ai: "When you cannot figure out a problem in thirty minutes, what do you do?", chips: ['take a break', 'ask', 'fresh eyes'] },
+          { ai: "What part of spoken English are you trying to figure out right now?", chips: ['speed', 'pronunciation', 'natural phrases'] },
+          { ai: "Use figure out in one quick sentence about your daily routine.", chips: ['figured out', 'works best', 'morning'] }
+        ]
+      },
+      {
+        id: 'fp19', level: 'B1', word: 'deal with', ipa: '/diːl wɪð/', ar: 'يتعامل مع موقف صعب أو عميل أو ضغط عمل',
+        tip: 'كسرة طويلة واضحة في deal: DEEL-with',
+        example: "In my current role, I deal with tight deadlines and last-minute client changes.",
+        shadow: "Every job has days when three urgent tasks land at once. The best way to deal with pressure is to list everything, pick the top priority, and communicate clearly.",
+        transAr: 'في شغلي الحالي أتعامل مع مواعيد ضيقة وتعديلات مفاجئة',
+        transHint: ['deal with', 'tight deadlines'],
+        transEn: 'In my current role, I deal with tight deadlines and sudden changes.',
+        combRule: 'Method · the best way to deal with', combDesc: 'صيغة جاهزة وقوية لإجابات الإنترفيو حول التعامل مع الضغط.', combEx: 'The best way to deal with stress is to plan the next step.',
+        combS1: 'A client sends an urgent request.', combS1Ar: 'يرسل عميل طلبا عاجلا.',
+        combS2: 'I deal with it calmly by setting clear expectations.', combS2Ar: 'أتعامل معه بهدوء عبر توضيح التوقعات.',
+        combHint: 'When a client sends', combModel: 'When a client sends an urgent request, I deal with it calmly by setting clear expectations.',
+        convGoal: 'شرح طريقتك في التعامل مع الضغط أو المواقف الصعبة',
+        convTurns: [
+          { ai: "How do you usually deal with stress right before an important interview?", chips: ['deal with', 'breathe', 'practice'] },
+          { ai: "What is the hardest kind of workplace situation to deal with?", chips: ['unclear', 'tight deadline', 'communication'] },
+          { ai: "Tell me one practical way you deal with distractions while studying.", chips: ['phone away', 'twenty minutes', 'focus'] },
+          { ai: "How do you deal with a teammate who misses deadlines?", chips: ['check in', 'honest', 'help'] },
+          { ai: "Give a short one-sentence tip on how to deal with freezing while speaking English.", chips: ['pause', 'rephrase', 'keep going'] }
+        ]
+      },
+      {
+        id: 'fp20', level: 'B1', word: 'point out', ipa: '/pɔɪnt aʊt/', ar: 'يشير إلى نقطة مهمة أو يلفت الانتباه لخطأ',
+        tip: 'نفخة واضحة في P: POYNT-out',
+        example: "Thank you for pointing out that mistake before we sent the report.",
+        shadow: "Good teammates point out small issues early while they are still easy to fix. It is never personal—it just makes the final work much stronger.",
+        transAr: 'أشكرك على لفت الانتباه لهذا الخطأ قبل إرسال التقرير',
+        transHint: ['pointing out', 'before we sent'],
+        transEn: 'Thank you for pointing out that mistake before we sent the report.',
+        combRule: 'Polite framing · I just wanted to point out', combDesc: 'جملة مهذبة جدا للفت الانتباه لملاحظة في اجتماع عمل.', combEx: 'I just wanted to point out one detail on slide three.',
+        combS1: 'My manager looked over the draft.', combS1Ar: 'راجع مديري المسودة.',
+        combS2: 'He pointed out two ways to make it clearer.', combS2Ar: 'أشار إلى طريقتين لجعلها أوضح.',
+        combHint: 'and pointed out', combModel: 'My manager looked over the draft and pointed out two ways to make it clearer.',
+        convGoal: 'استخدام point out للفت الانتباه بأدب في النقاشات',
+        convTurns: [
+          { ai: "How do you politely point out a mistake in a colleague's work?", chips: ['point out', 'quick note', 'noticed'] },
+          { ai: "Do you like it when someone points out a small English mistake you made?", chips: ['appreciate', 'helps me', 'remember'] },
+          { ai: "What is one strength you always want to point out in a job interview?", chips: ['problem-solving', 'ownership', 'fast learner'] },
+          { ai: "Start a sentence with: I just wanted to point out...", chips: ['one detail', 'timeline', 'before we'] },
+          { ai: "Why is it helpful to point out risks early in a project?", chips: ['saves time', 'avoid', 'smooth'] }
+        ]
       }
     ];
 
@@ -1630,6 +1808,7 @@ Start now with Question 1.`
 
     const DEF = {
       xp: 0, streak: 0, lastDay: '', todayKey: '', todayReviews: 0, todayRounds: 0,
+      targetLevel: 'B2',
       quests: {}, month: 1, bch: 1, sep: 1,
       packMastery: {}, oxProgress: {}, customWords: [],
       phonemeStats: { right: 0, total: 0 },
@@ -1638,6 +1817,7 @@ Start now with Question 1.`
 
     function normalizeState(raw) {
       const s = Object.assign({}, DEF, raw && typeof raw === 'object' ? raw : {});
+      if (!['B1', 'B2', 'C1', 'CUSTOM'].includes(s.targetLevel)) s.targetLevel = 'B2';
       if (!s.quests || typeof s.quests !== 'object') s.quests = {};
       if (!s.packMastery || typeof s.packMastery !== 'object') s.packMastery = {};
       if (!s.oxProgress || typeof s.oxProgress !== 'object') s.oxProgress = {};
@@ -1693,9 +1873,11 @@ Start now with Question 1.`
     function renderHdr() {
       document.getElementById('hdr-streak').textContent = state.streak;
       document.getElementById('hdr-xp').textContent = `${state.xp} XP`;
+      const hl = document.getElementById('hdr-lvl');
+      if (hl) hl.textContent = state.targetLevel === 'CUSTOM' ? 'كلماتي' : state.targetLevel;
     }
 
-    // ==================== HELPERS (SAFE HTML, SPEECH, RECORDING, FSRS-6) ====================
+    // ==================== HELPERS (SAFE HTML, IPHONE AUDIO, RECORDING, FSRS-6) ====================
     function escHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -1724,12 +1906,15 @@ Start now with Question 1.`
       document.body.removeChild(ta);
     }
 
-    // Robust English TTS with cached voices & iOS/Android safe cancel
+    // iPhone 16 / iOS Safari-Safe Synchronous TTS + Real Human Native Audio for Words
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let enVoices = [];
     function refreshVoices() {
       if (!('speechSynthesis' in window)) return;
       const all = window.speechSynthesis.getVoices() || [];
-      enVoices = all.filter(v => /^en[-_]/i.test(v.lang));
+      // Prefer localService voices on iOS so remote/undownloaded voices never play silent
+      const localEn = all.filter(v => /^en[-_]/i.test(v.lang) && v.localService);
+      enVoices = localEn.length ? localEn : all.filter(v => /^en[-_]/i.test(v.lang));
     }
     if ('speechSynthesis' in window) {
       refreshVoices();
@@ -1740,13 +1925,20 @@ Start now with Question 1.`
       if (!enVoices.length) refreshVoices();
       if (!enVoices.length) return null;
       if (varied) return enVoices[Math.floor(Math.random() * enVoices.length)];
-      const preferred = enVoices.find(v => /en[-_]US/i.test(v.lang) && /(Samantha|Google US|Natural|Enhanced|Alex|Aria)/i.test(v.name))
+      if (isIOS) {
+        // On iPhone, Samantha / Aaron / Nicky local en-US voices are most reliable; otherwise let iOS default en-US pick
+        return enVoices.find(v => /en[-_]US/i.test(v.lang) && /(Samantha|Aaron|Nicky|Alex)/i.test(v.name)) || null;
+      }
+      return enVoices.find(v => /en[-_]US/i.test(v.lang) && /(Samantha|Google US|Natural|Alex|Aria)/i.test(v.name))
         || enVoices.find(v => /en[-_]US/i.test(v.lang))
         || enVoices[0];
-      return preferred;
     }
 
+    let wordAudioEl = null;
+    const dictAudioCache = new Map();
+
     function speak(txt, rate = 0.94, opts = {}) {
+      if (wordAudioEl) { try { wordAudioEl.pause(); } catch {} }
       if (!('speechSynthesis' in window)) {
         toast('النطق التلقائي غير مدعوم في هذا المتصفح');
         if (opts.onEnd) opts.onEnd();
@@ -1755,27 +1947,70 @@ Start now with Question 1.`
       const clean = String(txt || '').replace(/\s+/g, ' ').trim();
       if (!clean) { if (opts.onEnd) opts.onEnd(); return; }
 
-      const run = () => {
-        const u = new SpeechSynthesisUtterance(clean);
-        const v = pickEnVoice(Boolean(opts.varied));
-        if (v) u.voice = v;
-        u.lang = v ? v.lang : 'en-US';
-        u.rate = rate;
-        if (opts.onEnd) {
-          let done = false;
-          const fin = () => { if (!done) { done = true; opts.onEnd(); } };
-          u.onend = fin;
-          u.onerror = fin;
-        }
-        try { window.speechSynthesis.speak(u); } catch { if (opts.onEnd) opts.onEnd(); }
-      };
+      try { window.speechSynthesis.cancel(); } catch {}
+      try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch {}
 
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-        try { window.speechSynthesis.cancel(); } catch {}
-        setTimeout(run, 45);
-      } else {
-        run();
+      const u = new SpeechSynthesisUtterance(clean);
+      const v = pickEnVoice(Boolean(opts.varied));
+      if (v) u.voice = v;
+      u.lang = v ? v.lang : 'en-US';
+      u.rate = rate;
+      u.volume = 1;
+      if (opts.onEnd) {
+        let done = false;
+        const fin = () => { if (!done) { done = true; opts.onEnd(); } };
+        u.onend = fin;
+        u.onerror = fin;
       }
+      try { window.speechSynthesis.speak(u); } catch { if (opts.onEnd) opts.onEnd(); }
+    }
+
+    // Play authentic human native pronunciation MP3 when online (instant iPhone fallback to local TTS)
+    async function playWordAudio(word) {
+      const clean = String(word || '').trim();
+      if (!clean) return;
+      // Multi-word phrase or offline -> speak synchronously immediately
+      if (clean.includes(' ') || !navigator.onLine) {
+        speak(clean, 0.9);
+        return;
+      }
+      const key = clean.toLowerCase();
+      if (dictAudioCache.has(key)) {
+        const url = dictAudioCache.get(key);
+        if (url) {
+          try {
+            window.speechSynthesis?.cancel();
+            if (!wordAudioEl) { wordAudioEl = new Audio(); wordAudioEl.playsInline = true; }
+            wordAudioEl.src = url;
+            await wordAudioEl.play();
+            return;
+          } catch {}
+        }
+        speak(clean, 0.9);
+        return;
+      }
+      // First tap: fetch native human MP3; if not found or blocked on iOS autoplay, fall back to TTS
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const phs = (data?.[0]?.phonetics || []).map(p => p.audio).filter(Boolean);
+          const mp3 = phs.find(u => /-us\.mp3/i.test(u)) || phs[0] || '';
+          dictAudioCache.set(key, mp3);
+          if (mp3) {
+            window.speechSynthesis?.cancel();
+            if (!wordAudioEl) { wordAudioEl = new Audio(); wordAudioEl.playsInline = true; }
+            wordAudioEl.src = mp3;
+            await wordAudioEl.play();
+            return;
+          }
+        } else {
+          dictAudioCache.set(key, '');
+        }
+      } catch {
+        dictAudioCache.set(key, '');
+      }
+      speak(clean, 0.9);
     }
 
     // Irregular verb/noun stem lookup for accurate highlighting & cloze
@@ -2170,11 +2405,88 @@ Start now with Question 1.`
       };
     }
 
+    function packsForLevel(lvl) {
+      return FLAGSHIP_PACKS.filter(p => p.level === lvl);
+    }
+
     function populateRoundSelect() {
       const sel = document.getElementById('r-select');
-      sel.innerHTML = FLAGSHIP_PACKS.map((p, i) => `<option value="${i}">${escHtml(p.word)} · ${p.level}</option>`).join('') +
-        (activePack.isOx ? `<option value="ox" selected>${escHtml(activePack.word)} · ${activePack.level} (Oxford)</option>` : '');
-      if (!activePack.isOx) sel.value = String(FLAGSHIP_PACKS.findIndex(x => x.id === activePack.id));
+      const lvl = state.targetLevel || 'B2';
+      let opts = '';
+      if (lvl === 'CUSTOM') {
+        opts = state.customWords.map((r, i) => `<option value="c:${i}">${escHtml(r[0])} · كلماتي</option>`).join('');
+        if (!opts) opts = '<option value="empty">لا توجد كلمات محفوظة بعد — اضغط حفظ كلمة فوق</option>';
+      } else {
+        const lvlPacks = packsForLevel(lvl);
+        opts = lvlPacks.map(p => {
+          const globalIdx = FLAGSHIP_PACKS.indexOf(p);
+          return `<option value="f:${globalIdx}">${escHtml(p.word)} · ${p.level}</option>`;
+        }).join('');
+        if (activePack.isOx) {
+          opts += `<option value="ox" selected>${escHtml(activePack.word)} · ${activePack.level}</option>`;
+        }
+      }
+      sel.innerHTML = opts;
+      if (lvl === 'CUSTOM' && activePack.isOx && activePack.oxRow) {
+        const ci = state.customWords.findIndex(r => r[0] === activePack.oxRow[0] && r[5] === activePack.oxRow[5]);
+        if (ci >= 0) sel.value = 'c:' + ci;
+      } else if (!activePack.isOx) {
+        const gi = FLAGSHIP_PACKS.findIndex(x => x.id === activePack.id);
+        if (gi >= 0) sel.value = 'f:' + gi;
+      }
+    }
+
+    function syncLevelButtons() {
+      const lvl = state.targetLevel || 'B2';
+      document.querySelectorAll('.r-lvl').forEach(b => b.setAttribute('data-active', b.dataset.l === lvl ? 'true' : 'false'));
+      renderHdr();
+    }
+
+    function pickOxfordForLevel(lvl) {
+      if (lvl === 'CUSTOM') {
+        if (!state.customWords.length) return null;
+        const pool = state.customWords.filter(r => !activePack || r[0] !== activePack.word);
+        const src = pool.length ? pool : state.customWords;
+        return oxToPack(src[Math.floor(Math.random() * src.length)]);
+      }
+      const pool = OXFORD_RAW.filter(r => r[1] === lvl && isCleanSentence(r[5]) && (!activePack || r[0] !== activePack.word));
+      const src = pool.length ? pool : OXFORD_RAW.filter(r => r[1] === lvl);
+      if (!src.length) return null;
+      return oxToPack(src[Math.floor(Math.random() * src.length)]);
+    }
+
+    function pickNextPackForLevel(lvl) {
+      if (lvl === 'CUSTOM') {
+        const p = pickOxfordForLevel('CUSTOM');
+        if (!p) { toast('احفظ أول كلمة من زر (+ حفظ كلمة) في الأعلى'); return null; }
+        return p;
+      }
+      const lvlPacks = packsForLevel(lvl);
+      const unmastered = lvlPacks.filter(p => p.id !== activePack?.id && state.packMastery[p.id] !== 'mastered');
+      if (unmastered.length && (!activePack || !activePack.isOx)) {
+        const curIdx = lvlPacks.findIndex(p => p.id === activePack?.id);
+        const nextIdx = curIdx >= 0 ? (curIdx + 1) : 0;
+        if (nextIdx < lvlPacks.length) return lvlPacks[nextIdx];
+      }
+      return pickOxfordForLevel(lvl) || lvlPacks[0] || FLAGSHIP_PACKS[0];
+    }
+
+    function setTargetLevel(lvl, jumpPack) {
+      state.targetLevel = lvl;
+      vxLvl = lvl;
+      document.querySelectorAll('.vx-lvl').forEach(x => x.setAttribute('data-active', x.dataset.l === lvl ? 'true' : 'false'));
+      saveS();
+      syncLevelButtons();
+      if (jumpPack) {
+        if (lvl === 'CUSTOM') {
+          const p = pickOxfordForLevel('CUSTOM');
+          if (p) startPack(p, 1);
+          else { populateRoundSelect(); toast('لا توجد كلمات محفوظة بعد — اضغط حفظ كلمة في الأعلى'); }
+        } else {
+          const first = packsForLevel(lvl)[0] || pickOxfordForLevel(lvl);
+          if (first) startPack(first, 1);
+        }
+      }
     }
 
     function startPack(p, step = 1) {
@@ -2213,7 +2525,7 @@ Start now with Question 1.`
       setDot(document.getElementById('r-dot'), m);
       document.getElementById('r-mtxt').textContent = mLabel(m);
 
-      document.getElementById('s1-lvl').textContent = p.level;
+      document.getElementById('s1-lvl').textContent = p.level === 'CUSTOM' ? 'كلماتي' : p.level;
       document.getElementById('s1-ipa').textContent = p.ipa || '';
       document.getElementById('s1-word').textContent = p.word;
       document.getElementById('s1-ar').textContent = p.ar;
@@ -2281,23 +2593,23 @@ Start now with Question 1.`
       });
     }
 
-    function pickRandomOxfordPack() {
-      const pool = OXFORD_RAW.filter(r => (r[1] === 'B2' || r[1] === 'C1') && isCleanSentence(r[5]));
-      const src = pool.length ? pool : OXFORD_RAW;
-      if (!src.length) return null;
-      return oxToPack(src[Math.floor(Math.random() * src.length)]);
-    }
-
+    document.querySelectorAll('.r-lvl').forEach(b => b.addEventListener('click', () => {
+      setTargetLevel(b.dataset.l, true);
+    }));
+    document.getElementById('r-help-tog').addEventListener('click', () => {
+      document.getElementById('r-help-box').classList.toggle('hidden');
+    });
     document.getElementById('r-select').addEventListener('change', e => {
-      if (e.target.value !== 'ox') startPack(FLAGSHIP_PACKS[parseInt(e.target.value, 10)], 1);
+      const val = e.target.value;
+      if (val.startsWith('f:')) startPack(FLAGSHIP_PACKS[parseInt(val.slice(2), 10)], 1);
+      else if (val.startsWith('c:')) {
+        const row = state.customWords[parseInt(val.slice(2), 10)];
+        if (row) startPack(oxToPack(row), 1);
+      }
     });
-    document.getElementById('r-rand-adv').addEventListener('click', () => {
-      const pool = FLAGSHIP_PACKS.filter(x => x.id !== activePack.id);
-      startPack(pool[Math.floor(Math.random() * pool.length)], 1);
-    });
-    document.getElementById('r-rand-ox').addEventListener('click', () => {
-      const p = pickRandomOxfordPack();
-      if (p) { startPack(p, 1); toast(`${p.word} · ${p.level}`); }
+    document.getElementById('r-next-word').addEventListener('click', () => {
+      const nx = pickNextPackForLevel(state.targetLevel || 'B2');
+      if (nx) { startPack(nx, 1); toast(`${nx.word} · ${nx.level === 'CUSTOM' ? 'كلماتي' : nx.level}`); }
     });
     document.querySelectorAll('.step-btn').forEach(n => n.addEventListener('click', () => {
       curStep = parseInt(n.dataset.st, 10);
@@ -2309,8 +2621,9 @@ Start now with Question 1.`
     });
 
     document.getElementById('s1-cloze-tog').addEventListener('click', () => { s1Cloze = !s1Cloze; renderStep1Sentence(); });
+    document.getElementById('s1-word-btn').addEventListener('click', () => playWordAudio(activePack.word));
+    document.getElementById('s1-play-word').addEventListener('click', () => playWordAudio(activePack.word));
     document.getElementById('s1-play-sent').addEventListener('click', () => speak(activePack.example || activePack.shadow, 0.94));
-    document.getElementById('s1-play-word').addEventListener('click', () => speak(activePack.word, 0.92));
     document.getElementById('s1-slow').addEventListener('click', () => speak(activePack.example || activePack.shadow, 0.75));
     bindRec('s1-rec', 's1-rec-out', () => 'تسجيل ' + activePack.word);
     function togS1(id) { document.getElementById('s1-more').classList.remove('hidden'); document.getElementById(id).classList.toggle('hidden'); }
@@ -2481,18 +2794,13 @@ Start now with Question 1.`
         state.todayRounds = (state.todayRounds || 0) + 1;
         recordActivityDay();
         addXP(20);
-        if (activePack.isOx) {
-          const nx = pickRandomOxfordPack();
-          if (nx) startPack(nx, 1);
-        } else {
-          const idx = FLAGSHIP_PACKS.findIndex(x => x.id === activePack.id);
-          startPack(FLAGSHIP_PACKS[(idx + 1) % FLAGSHIP_PACKS.length], 1);
-        }
+        const nx = pickNextPackForLevel(state.targetLevel || 'B2');
+        if (nx) startPack(nx, 1);
       }
     }));
 
     // ==================== ROOM 2: SENTENCE-FIRST 3,877 OXFORD (FSRS-6) ====================
-    let vxMode = 'sentence', vxLvl = 'ALL', vxCleanOnly = true, vxPage = 0, vxCur = null;
+    let vxMode = 'sentence', vxLvl = state.targetLevel || 'B2', vxCleanOnly = true, vxPage = 0, vxCur = null;
     const PAGE = 20;
 
     function allWords() { return [...state.customWords, ...OXFORD_RAW]; }
@@ -2682,7 +2990,7 @@ Start now with Question 1.`
 
     document.getElementById('vr-play').addEventListener('click', () => vxCur && speak(vxCur[5], 0.94));
     document.getElementById('vr-slow').addEventListener('click', () => vxCur && speak(vxCur[5], 0.78));
-    document.getElementById('vr-word-play').addEventListener('click', () => vxCur && speak(vxCur[0], 0.92));
+    document.getElementById('vr-word-play').addEventListener('click', () => vxCur && playWordAudio(vxCur[0]));
     bindRec('vr-rec', 'vr-rec-out', () => vxCur ? ('تسجيل ' + vxCur[0]) : 'تسجيلك');
     document.getElementById('vr-launch').addEventListener('click', () => { if (vxCur) { startPack(oxToPack(vxCur), 1); openRoom('round'); } });
     document.getElementById('vr-reveal').addEventListener('click', revealVaultCard);
@@ -3277,6 +3585,73 @@ Start now with Question 1.`
       toast('تم تصفير التقدم');
     });
 
+    // ==================== QUICK-SAVE WORD MODAL (WITH OXFORD AUTO-LOOKUP) ====================
+    let qmFoundRow = null;
+    function openQuickModal() {
+      qmFoundRow = null;
+      document.getElementById('qm-word').value = '';
+      document.getElementById('qm-ex').value = '';
+      document.getElementById('qm-def').value = '';
+      document.getElementById('qm-match').classList.add('hidden');
+      document.getElementById('qm-overlay').classList.remove('hidden');
+      setTimeout(() => document.getElementById('qm-word').focus(), 60);
+    }
+    function closeQuickModal() {
+      document.getElementById('qm-overlay').classList.add('hidden');
+    }
+    document.getElementById('hdr-add-word').addEventListener('click', openQuickModal);
+    document.getElementById('qm-close').addEventListener('click', closeQuickModal);
+    document.getElementById('qm-overlay').addEventListener('click', e => {
+      if (e.target.id === 'qm-overlay') closeQuickModal();
+    });
+    document.getElementById('qm-say').addEventListener('click', () => {
+      const w = document.getElementById('qm-word').value.trim();
+      if (!w) { toast('اكتب الكلمة أولا لسماع نطقها'); return; }
+      playWordAudio(w);
+    });
+    document.getElementById('qm-word').addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      const box = document.getElementById('qm-match');
+      if (q.length < 2) { qmFoundRow = null; box.classList.add('hidden'); return; }
+      const hit = OXFORD_RAW.find(r => r[0].toLowerCase() === q && isCleanSentence(r[5]))
+        || OXFORD_RAW.find(r => r[0].toLowerCase() === q);
+      if (hit) {
+        qmFoundRow = hit;
+        document.getElementById('qm-match-meta').textContent = `${hit[1]} · ${hit[2]} · ${hit[3] || ''}`;
+        document.getElementById('qm-ex').value = hit[5] || '';
+        document.getElementById('qm-def').value = hit[4] || '';
+        box.classList.remove('hidden');
+      } else {
+        qmFoundRow = null;
+        box.classList.add('hidden');
+      }
+    });
+
+    function saveQuickWord(launchNow) {
+      const w = document.getElementById('qm-word').value.trim();
+      const ex = document.getElementById('qm-ex').value.trim();
+      const def = document.getElementById('qm-def').value.trim();
+      const src = document.getElementById('qm-src').value;
+      if (!w) { toast('اكتب الكلمة أولا'); return; }
+      const finalEx = ex || `I want to use "${w}" naturally in my next conversation.`;
+      const ipa = qmFoundRow ? (qmFoundRow[3] || '') : '';
+      const pos = qmFoundRow ? (qmFoundRow[2] || 'phrase') : 'phrase';
+      const row = [w, 'CUSTOM', pos, ipa, def, finalEx, src];
+      state.customWords.unshift(row);
+      saveS();
+      closeQuickModal();
+      renderVault();
+      if (launchNow) {
+        startPack(oxToPack(row), 1);
+        openRoom('round');
+        toast(`تم حفظ "${w}" وفتح التدريب عليها`);
+      } else {
+        toast(`تم حفظ "${w}" في كلماتي`);
+      }
+    }
+    document.getElementById('qm-save').addEventListener('click', () => saveQuickWord(false));
+    document.getElementById('qm-save-go').addEventListener('click', () => saveQuickWord(true));
+
     // ==================== PWA SERVICE WORKER & STORAGE PERSISTENCE ====================
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -3286,9 +3661,10 @@ Start now with Question 1.`
     }
 
     // ==================== BOOT ====================
+    if (isIOS) document.getElementById('ios-audio-tip')?.classList.remove('hidden');
     renderHdr();
     updateConn();
-    startPack(FLAGSHIP_PACKS[0], 1);
+    setTargetLevel(state.targetLevel || 'B2', true);
     renderToday();
     nextEarChallenge();
     renderMP();

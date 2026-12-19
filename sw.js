@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluentplay-v7-ios16-cache';
+const CACHE_NAME = 'fluentplay-v8-ios16-cache';
 const ASSETS = [
   './',
   './index.html',
