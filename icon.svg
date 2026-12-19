@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1C1917"/>
+  <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, -apple-system, sans-serif" font-size="210" font-weight="600" letter-spacing="-6">FP</text>
+  <line x1="128" y1="382" x2="384" y2="382" stroke="#3B82F6" stroke-width="24" stroke-linecap="round"/>
+</svg>
