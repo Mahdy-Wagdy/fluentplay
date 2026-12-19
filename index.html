@@ -410,11 +410,11 @@
       </div>
 
       <nav class="desktop-nav" role="tablist" aria-label="أقسام التطبيق">
-        <button class="top-tab" data-room="round" role="tab" aria-selected="true">التدريب</button>
+        <button class="top-tab" data-room="home" role="tab" aria-selected="true">اليوم</button>
+        <button class="top-tab" data-room="round" role="tab" aria-selected="false">التدريب</button>
         <button class="top-tab" data-room="vault" role="tab" aria-selected="false">المراجعة</button>
-        <button class="top-tab" data-room="today" role="tab" aria-selected="false">الخريطة</button>
         <button class="top-tab" data-room="lab" role="tab" aria-selected="false">النطق والإنترفيو</button>
-        <button class="top-tab" data-room="ai" role="tab" aria-selected="false">المدرب</button>
+        <button class="top-tab" data-room="ai" role="tab" aria-selected="false">المدرب والخريطة</button>
       </nav>
 
       <div class="flex items-center gap-2 text-xs muted shrink-0">
@@ -433,8 +433,213 @@
 
   <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
 
+    <!-- ==================== ROOM 0 (HOME): AUTO-PILOT DAILY SESSION ==================== -->
+    <section id="room-home" class="space-y-5">
+      <!-- Idle / Launch Card -->
+      <div id="hm-overview" class="panel p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-xs muted" id="hm-date-lbl">جلسة اليوم التكيّفية · قرابة 15 دقيقة</div>
+            <h1 class="text-2xl sm:text-3xl font-semibold">ابدأ جلستك دون تفكير</h1>
+            <p class="text-sm muted">الخوارزمية ترتّب لك 4 مراحل متتابعة مبنية على أخطائك ومواعيد النسيان في FSRS-6.</p>
+          </div>
+          <div class="inset px-3.5 py-2 text-xs space-y-0.5 shrink-0">
+            <div class="muted">المستوى التكيّفي</div>
+            <div id="hm-adapt-lbl" class="font-semibold ltr" style="color:var(--fp-primary)">B2 · Core</div>
+          </div>
+        </div>
+
+        <!-- 4-Phase Roadmap Preview -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div id="hm-ph-1" class="inset p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs muted">
+              <span class="num font-semibold">1</span>
+              <span>دقيقتان</span>
+            </div>
+            <div class="text-sm font-medium">تسخين الأذن</div>
+            <div class="text-[11px] muted">3 اختبارات سمع</div>
+          </div>
+          <div id="hm-ph-2" class="inset p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs muted">
+              <span class="num font-semibold">2</span>
+              <span>4 دقائق</span>
+            </div>
+            <div class="text-sm font-medium">قبل النسيان</div>
+            <div id="hm-ph-2-sub" class="text-[11px] muted">6 جمل FSRS-6</div>
+          </div>
+          <div id="hm-ph-3" class="inset p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs muted">
+              <span class="num font-semibold">3</span>
+              <span>5 دقائق</span>
+            </div>
+            <div class="text-sm font-medium">كلمة بعمق</div>
+            <div id="hm-ph-3-sub" class="text-[11px] muted">5 خطوات عملية</div>
+          </div>
+          <div id="hm-ph-4" class="inset p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs muted">
+              <span class="num font-semibold">4</span>
+              <span>دقيقتان</span>
+            </div>
+            <div class="text-sm font-medium">تحدّث 90 ثانية</div>
+            <div class="text-[11px] muted">سؤال إنترفيو حي</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="hm-start" class="btn-primary flex-1 sm:flex-none" style="min-height:48px; padding-inline:28px;">ابدأ جلسة اليوم</button>
+          <button id="hm-commute-jump" class="ctrl flex-1 sm:flex-none" style="min-height:48px;">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span>وضع الاستماع للمواصلات</span>
+          </button>
+        </div>
+
+        <div id="hm-stats-line" class="flex flex-wrap items-center gap-4 text-xs muted pt-3" style="border-top:1px solid var(--fp-line);"></div>
+      </div>
+
+      <!-- Quiet Entertainment Companion Strip on Home -->
+      <div id="hm-media-strip" class="grid sm:grid-cols-2 gap-3">
+        <div class="panel p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] muted">كتابك الحالي · 10 صفحات بالصوت</div>
+            <div id="hm-book" class="text-sm font-medium ltr leading-snug"></div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="hm-bch" class="text-xs num font-medium muted">Ch 1</span>
+            <button id="hm-bp" class="ctrl" style="width:40px; min-height:40px; padding:0;" aria-label="زيادة فصل">+</button>
+          </div>
+        </div>
+        <div class="panel p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] muted">مسلسلك الحالي · ترجمة إنجليزية فقط</div>
+            <div id="hm-show" class="text-sm font-medium ltr leading-snug"></div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="hm-sep" class="text-xs num font-medium muted">Ep 1</span>
+            <button id="hm-sp" class="ctrl" style="width:40px; min-height:40px; padding:0;" aria-label="زيادة حلقة">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE AUTO-PILOT SESSION RUNNER (1 Card at a Time) -->
+      <div id="hm-runner" class="hidden panel p-5 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between gap-2 pb-4" style="border-bottom:1px solid var(--fp-line);">
+          <div class="space-y-1 flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span id="run-phase-lbl" class="font-semibold">المرحلة 1 من 4 · تسخين الأذن</span>
+              <span id="run-step-cnt" class="muted num">1 / 3</span>
+            </div>
+            <div class="star-seg w-full"><div id="run-prog" class="star-fill"></div></div>
+          </div>
+          <button id="run-exit" class="ctrl shrink-0" style="min-height:36px; padding:4px 10px; font-size:12px;">إيقاف</button>
+        </div>
+
+        <!-- PHASE 1: EAR WARM-UP (3 Adaptive Blind Ear Checks) -->
+        <div id="run-p1" class="hidden space-y-5 text-center">
+          <p class="text-xs muted">استمع للصوت ثم اختر أي الكلمتين سمعت لتنشيط أذنك</p>
+          <div class="flex justify-center">
+            <button id="rp1-play" class="btn-primary" style="min-height:48px; padding-inline:24px;">
+              <svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>اسمع الكلمة</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+            <button id="rp1-a" class="ctrl ltr text-base font-semibold" style="min-height:54px;">—</button>
+            <button id="rp1-b" class="ctrl ltr text-base font-semibold" style="min-height:54px;">—</button>
+          </div>
+          <div id="rp1-fb" class="hidden inset p-4 text-xs leading-relaxed text-start"></div>
+          <div id="rp1-next-wrap" class="hidden flex justify-center">
+            <button id="rp1-next" class="btn-primary">التالي</button>
+          </div>
+        </div>
+
+        <!-- PHASE 2: FSRS-6 ADAPTIVE SENTENCE REVIEW (6 Sentences) -->
+        <div id="run-p2" class="hidden space-y-5 text-center">
+          <div class="flex items-center justify-center gap-2 text-xs muted">
+            <span id="rp2-lvl" class="ltr font-semibold" style="color:var(--fp-primary)">B2</span>
+            <span>·</span>
+            <span id="rp2-reason">مراجعة قبل النسيان</span>
+          </div>
+          <p id="rp2-sent" class="ltr text-xl sm:text-2xl leading-relaxed"></p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button id="rp2-play" class="btn-primary">
+              <svg class="ic" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>استمع للجملة</span>
+            </button>
+            <button id="rp2-word-play" class="ctrl">نطق الكلمة</button>
+            <button id="rp2-slow" class="ctrl"><span>بطيء</span><span class="num text-xs muted">0.78x</span></button>
+          </div>
+          <div id="rp2-back" class="hidden inset p-4 space-y-1">
+            <div class="flex items-center justify-center gap-2 ltr flex-wrap">
+              <span id="rp2-word" class="font-semibold text-base"></span>
+              <span id="rp2-ipa" class="text-xs font-mono muted"></span>
+            </div>
+            <p id="rp2-def" class="ltr text-sm muted"></p>
+          </div>
+          <div id="rp2-rev-wrap" class="flex justify-center">
+            <button id="rp2-reveal" class="ctrl px-6">إظهار المعنى</button>
+          </div>
+          <div id="rp2-grade-wrap" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+            <button class="rp2-g ctrl flex-col gap-0.5 py-2.5" data-g="1"><span class="inline-flex items-center gap-1.5"><span class="dot dot-weak"></span><span>نسيتها</span></span><span id="riv-1" class="text-[11px] muted num">10 د</span></button>
+            <button class="rp2-g ctrl flex-col gap-0.5 py-2.5" data-g="2"><span class="inline-flex items-center gap-1.5"><span class="dot dot-shaky"></span><span>صعبة</span></span><span id="riv-2" class="text-[11px] muted num">1 يوم</span></button>
+            <button class="rp2-g ctrl flex-col gap-0.5 py-2.5" data-g="3"><span class="inline-flex items-center gap-1.5"><span class="dot dot-mastered"></span><span>تمام</span></span><span id="riv-3" class="text-[11px] muted num">4 أيام</span></button>
+            <button class="rp2-g ctrl flex-col gap-0.5 py-2.5" data-g="4"><span class="inline-flex items-center gap-1.5"><span class="dot dot-mastered"></span><span>سهلة</span></span><span id="riv-4" class="text-[11px] muted num">10 أيام</span></button>
+          </div>
+        </div>
+
+        <!-- PHASE 4: 90-SECOND ACTIVE SPEAKING OUTPUT -->
+        <div id="run-p4" class="hidden space-y-5">
+          <div class="space-y-1">
+            <div id="rp4-badge" class="text-xs muted">سؤال إنترفيو · تحدث 90 ثانية دون توقف</div>
+            <p id="rp4-q" class="ltr text-lg sm:text-xl font-medium leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 inset p-4">
+            <div id="rp4-time" class="text-3xl font-semibold num">01:30</div>
+            <div class="flex flex-wrap gap-2">
+              <button id="rp4-go" class="btn-primary">بدء 90 ثانية</button>
+              <button id="rp4-rec" class="ctrl">
+                <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span class="rec-lbl">تسجيل صوتك</span>
+              </button>
+            </div>
+          </div>
+          <div id="rp4-rec-out" class="space-y-2"></div>
+          <div id="rp4-chips" class="flex flex-wrap gap-2"></div>
+          <textarea id="rp4-txt" rows="2" dir="ltr" class="field ltr" placeholder="Optional: dictate or paste what you said to send to Claude Pro..."></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="rp4-claude" class="ctrl">نسخ الإجابة لـ Claude Pro</button>
+            <button id="rp4-finish" class="btn-primary flex-1 sm:flex-none">إنهاء جلسة اليوم</button>
+          </div>
+        </div>
+
+        <!-- SESSION COMPLETE SCREEN -->
+        <div id="run-done" class="hidden space-y-5 text-center py-2">
+          <div class="space-y-1">
+            <div class="text-xs font-medium" style="color:var(--fp-success)">اكتملت جلسة اليوم</div>
+            <h2 class="text-2xl font-semibold">أداء متوازن ومنظّم</h2>
+            <p id="rd-summary" class="text-sm muted"></p>
+          </div>
+          <div class="inset p-4 text-xs muted leading-relaxed">
+            الخطوة الاختيارية أثناء المشي أو المواصلات: انسخ برومبت مكالمة Gemini Live وتحدث 10 دقائق عن الحلقة التي شاهدتها اليوم.
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button id="rd-gemini" class="btn-primary">نسخ برومبت Gemini Live</button>
+            <button id="rd-home" class="ctrl">العودة للرئيسية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== ROOM 1: GUIDED 5-STEP ROUND ==================== -->
-    <section id="room-round" class="space-y-4">
+    <section id="room-round" class="hidden space-y-4">
+      <!-- Active Session Phase 3 Banner (only visible during Auto-Pilot session) -->
+      <div id="r-session-bar" class="hidden inset p-3.5 flex flex-wrap items-center justify-between gap-2" style="border-color:var(--fp-primary);">
+        <div class="text-xs">
+          <span class="font-semibold" style="color:var(--fp-primary)">المرحلة 3 من 4 في جلسة اليوم</span>
+          <span class="muted"> · أكمل الخطوات الـ 5 لهذه الكلمة للانتقال تلقائيا للتحدث الحر</span>
+        </div>
+        <button id="r-skip-to-p4" class="ctrl" style="min-height:36px; padding:4px 10px; font-size:12px;">انتقل للمرحلة 4 الآن</button>
+      </div>
+
       <!-- Level Progression Bar (B1 -> B2 -> C1 -> Custom) + Guide -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="اختيار المستوى">
@@ -449,10 +654,10 @@
       <!-- Quiet Collapsible Plain-Arabic Guide -->
       <div id="r-help-box" class="hidden inset p-4 text-xs space-y-2 leading-relaxed">
         <div class="font-semibold text-sm">خريطة سريعة (دون تعقيد)</div>
-        <div><strong>1. اختار مستواك فوق:</strong> ابدأ بـ <span class="ltr font-medium">B2</span> (الأهم للإنترفيو والطلاقة اليومية)، ولما تحس إنه بقى سهل انقل لـ <span class="ltr font-medium">C1</span>.</div>
-        <div><strong>2. قسم التدريب (هنا):</strong> بتمسك كلمة واحدة في 5 خطوات (تسمع نطقها في جملة ← تقلّدها ← تترجمها ← تربط جملتين ← محادثة سريعة).</div>
-        <div><strong>3. قسم المراجعة:</strong> لمراجعة عشرات الجمل بسرعة كل يوم بنظام التكرار المتباعد (<span class="ltr">FSRS-6</span>) أو بالسمع في المواصلات.</div>
-        <div><strong>4. زرار (+ حفظ كلمة) فوق:</strong> أي كلمة جديدة تقابلك في مسلسل أو شغل اكتبها هناك، التطبيق هيجيبلك نطقها ومعناها وجملتها تلقائيا ويحفظها في "كلماتي".</div>
+        <div><strong>1. شاشة "اليوم":</strong> هي السائق الآلي — اضغط "ابدأ جلسة اليوم" واترك التطبيق يقودك في 4 مراحل يوميا دون أي قرارات.</div>
+        <div><strong>2. قسم التدريب (هنا):</strong> للتعمّق اليدوي في أي كلمة عبر 5 خطوات حسب مستواك (<span class="ltr">B1 / B2 / C1</span>).</div>
+        <div><strong>3. قسم المراجعة:</strong> لمراجعة جمل أكسفورد بنظام <span class="ltr">FSRS-6</span> أو تشغيل وضع الاستماع في المواصلات.</div>
+        <div><strong>4. زرار (+ حفظ كلمة) فوق:</strong> احفظ أي كلمة جديدة تقابلك في مسلسل أو كتاب مع نطقها ومعناها تلقائيا.</div>
       </div>
 
       <!-- Clean Word Picker + Single Next Word Button -->
@@ -1068,53 +1273,60 @@
       </div>
     </section>
 
-    <!-- ==================== ROOM 5: CLAUDE & GEMINI COACH + BACKUP ==================== -->
+    <!-- ==================== ROOM 5: CLAUDE & GEMINI COACH + ROADMAP + BACKUP ==================== -->
     <section id="room-ai" class="hidden space-y-6">
-      <div class="panel p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold">تجميع كلماتك الصعبة هذا الأسبوع إلى Claude Pro</h2>
-            <p class="text-xs muted">يجمع آخر الكلمات التي وجدتها صعبة وجملك المضافة في برومبت جاهز يولّد لك قصة إنترفيو وبطاقات TSV للصقها مباشرة في التطبيق.</p>
-          </div>
-          <button id="ai-weekly-btn" class="btn-primary">نسخ برومبت المراجعة الأسبوعية</button>
-        </div>
+      <div class="seg-bar seg-bar-auto" role="group" aria-label="المدرب وخريطة الترفيه">
+        <button class="ai-sub seg-opt" data-sub="coach" aria-pressed="true">المدرب والنسخ</button>
+        <button class="ai-sub seg-opt" data-sub="roadmap" aria-pressed="false">خريطة الترفيه والمهام</button>
       </div>
 
-      <div id="ai-prompts" class="space-y-3"></div>
+      <div id="ai-coach-pane" class="space-y-6">
+        <div class="panel p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold">تجميع كلماتك الصعبة هذا الأسبوع إلى Claude Pro</h2>
+              <p class="text-xs muted">يجمع آخر الكلمات التي وجدتها صعبة وجملك المضافة في برومبت جاهز يولّد لك قصة إنترفيو وبطاقات TSV للصقها مباشرة في التطبيق.</p>
+            </div>
+            <button id="ai-weekly-btn" class="btn-primary">نسخ برومبت المراجعة الأسبوعية</button>
+          </div>
+        </div>
 
-      <div class="panel p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="ai-prompts" class="space-y-3"></div>
+
+        <div class="panel p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-sm font-semibold">التصحيح الفوري داخل التطبيق (اختياري)</h3>
+              <p class="text-xs muted">يعمل التطبيق كاملا دون مفتاح؛ وإضافة مفتاح Gemini اختيارية للتصحيح الفوري فقط وتُحفظ محليا على جهازك.</p>
+            </div>
+            <span id="ai-conn" class="text-xs muted">الوضع المحلي</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="g-key" type="password" dir="ltr" class="field ltr flex-1" placeholder="Optional Gemini API Key (stored locally on this device)" />
+            <div class="flex gap-2">
+              <button id="g-save" class="btn-primary flex-1 sm:flex-none">حفظ</button>
+              <button id="g-clear" class="ctrl flex-1 sm:flex-none">مسح</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel p-5 space-y-3">
           <div>
-            <h3 class="text-sm font-semibold">التصحيح الفوري داخل التطبيق (اختياري)</h3>
-            <p class="text-xs muted">يعمل التطبيق كاملا دون مفتاح؛ وإضافة مفتاح Gemini اختيارية للتصحيح الفوري فقط وتُحفظ محليا على جهازك.</p>
+            <div class="text-sm font-semibold">النسخ الاحتياطي ونقل التقدم بين الموبايل واللابتوب</div>
+            <div class="text-xs muted">احفظ نسخة من تقدمك وكلماتك المضافة (لا يتم تضمين مفتاح API حفاظا على أمانك).</div>
           </div>
-          <span id="ai-conn" class="text-xs muted">الوضع المحلي</span>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="g-key" type="password" dir="ltr" class="field ltr flex-1" placeholder="Optional Gemini API Key (stored locally on this device)" />
-          <div class="flex gap-2">
-            <button id="g-save" class="btn-primary flex-1 sm:flex-none">حفظ</button>
-            <button id="g-clear" class="ctrl flex-1 sm:flex-none">مسح</button>
+          <div class="flex flex-wrap gap-2">
+            <button id="bak-copy" class="btn-primary">نسخ النسخة الاحتياطية</button>
+            <button id="bak-exp" class="ctrl">تنزيل ملف JSON</button>
+            <label for="bak-imp" class="ctrl" style="cursor:pointer;">استعادة من ملف</label>
+            <input id="bak-imp" type="file" accept=".json" class="hidden" />
+            <button id="bak-paste-tog" class="ctrl">استعادة باللصق</button>
+            <button id="bak-reset" class="ctrl" style="color:var(--fp-error);">تصفير التقدم</button>
           </div>
-        </div>
-      </div>
-
-      <div class="panel p-5 space-y-3">
-        <div>
-          <div class="text-sm font-semibold">النسخ الاحتياطي ونقل التقدم بين الموبايل واللابتوب</div>
-          <div class="text-xs muted">احفظ نسخة من تقدمك وكلماتك المضافة (لا يتم تضمين مفتاح API حفاظا على أمانك).</div>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="bak-copy" class="btn-primary">نسخ النسخة الاحتياطية</button>
-          <button id="bak-exp" class="ctrl">تنزيل ملف JSON</button>
-          <label for="bak-imp" class="ctrl" style="cursor:pointer;">استعادة من ملف</label>
-          <input id="bak-imp" type="file" accept=".json" class="hidden" />
-          <button id="bak-paste-tog" class="ctrl">استعادة باللصق</button>
-          <button id="bak-reset" class="ctrl" style="color:var(--fp-error);">تصفير التقدم</button>
-        </div>
-        <div id="bak-paste-box" class="hidden space-y-2 pt-2">
-          <textarea id="bak-paste-txt" rows="3" dir="ltr" class="field ltr" placeholder="Paste your FluentPlay backup JSON here..."></textarea>
-          <button id="bak-paste-go" class="btn-primary">استعادة البيانات الملصقة</button>
+          <div id="bak-paste-box" class="hidden space-y-2 pt-2">
+            <textarea id="bak-paste-txt" rows="3" dir="ltr" class="field ltr" placeholder="Paste your FluentPlay backup JSON here..."></textarea>
+            <button id="bak-paste-go" class="btn-primary">استعادة البيانات الملصقة</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1123,17 +1335,17 @@
 
   <!-- MOBILE THUMB-ZONE BOTTOM NAVIGATION -->
   <nav class="mobile-nav" role="tablist" aria-label="التنقل السفلي">
-    <button class="mob-tab" data-room="round" role="tab" aria-selected="true">
+    <button class="mob-tab" data-room="home" role="tab" aria-selected="true">
+      <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>اليوم</span>
+    </button>
+    <button class="mob-tab" data-room="round" role="tab" aria-selected="false">
       <svg class="ic ic-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
       <span>التدريب</span>
     </button>
     <button class="mob-tab" data-room="vault" role="tab" aria-selected="false">
       <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>المراجعة</span>
-    </button>
-    <button class="mob-tab" data-room="today" role="tab" aria-selected="false">
-      <svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>الخريطة</span>
     </button>
     <button class="mob-tab" data-room="lab" role="tab" aria-selected="false">
       <svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
@@ -1807,11 +2019,12 @@ Start now with Question 1.`
     }
 
     const DEF = {
-      xp: 0, streak: 0, lastDay: '', todayKey: '', todayReviews: 0, todayRounds: 0,
+      xp: 0, streak: 0, lastDay: '', todayKey: '', todayReviews: 0, todayRounds: 0, todaySessionDone: false,
       targetLevel: 'B2',
       quests: {}, month: 1, bch: 1, sep: 1,
       packMastery: {}, oxProgress: {}, customWords: [],
       phonemeStats: { right: 0, total: 0 },
+      pairWeakness: {}, recentGrades: [],
       geminiKey: ''
     };
 
@@ -1823,6 +2036,8 @@ Start now with Question 1.`
       if (!s.oxProgress || typeof s.oxProgress !== 'object') s.oxProgress = {};
       if (!Array.isArray(s.customWords)) s.customWords = [];
       if (!s.phonemeStats || typeof s.phonemeStats !== 'object') s.phonemeStats = { right: 0, total: 0 };
+      if (!s.pairWeakness || typeof s.pairWeakness !== 'object') s.pairWeakness = {};
+      if (!Array.isArray(s.recentGrades)) s.recentGrades = [];
       if (typeof s.xp !== 'number' || Number.isNaN(s.xp)) s.xp = 0;
       if (typeof s.streak !== 'number' || Number.isNaN(s.streak)) s.streak = 0;
       if (typeof s.month !== 'number' || s.month < 1 || s.month > 4) s.month = 1;
@@ -1833,6 +2048,7 @@ Start now with Question 1.`
         s.todayKey = td;
         s.todayReviews = 0;
         s.todayRounds = 0;
+        s.todaySessionDone = false;
         s.quests = {};
       }
       if (s.lastDay && s.lastDay !== td && s.lastDay !== localYesterday()) {
@@ -2344,27 +2560,49 @@ Start now with Question 1.`
     window.addEventListener('offline', updateConn);
 
     // Stop active timers & commute audio when switching rooms
-    let arInt = null, nfInt = null;
+    let arInt = null, nfInt = null, rp4Int = null;
     function stopAllTimers() {
       if (arInt) { clearInterval(arInt); arInt = null; const b = document.getElementById('ar-go'); if (b) b.textContent = 'بدء'; }
       if (nfInt) { clearInterval(nfInt); nfInt = null; document.getElementById('nf-go')?.classList.remove('hidden'); document.getElementById('nf-stop')?.classList.add('hidden'); }
+      if (rp4Int) { clearInterval(rp4Int); rp4Int = null; const b4 = document.getElementById('rp4-go'); if (b4) b4.textContent = 'بدء 90 ثانية'; }
       stopCommute();
     }
 
     // Room Navigation (synced across desktop top tabs + mobile bottom tabs)
+    let aiSub = 'coach';
     function openRoom(room) {
       stopAllTimers();
-      ['round', 'vault', 'today', 'lab', 'ai'].forEach(r => {
-        document.getElementById('room-' + r).classList.toggle('hidden', r !== room);
+      ['home', 'round', 'vault', 'today', 'lab', 'ai'].forEach(r => {
+        const el = document.getElementById('room-' + r);
+        if (el) el.classList.toggle('hidden', r !== room);
       });
+      if (room === 'ai') {
+        document.getElementById('ai-coach-pane').classList.toggle('hidden', aiSub !== 'coach');
+        document.getElementById('room-today').classList.toggle('hidden', aiSub !== 'roadmap');
+        if (aiSub === 'roadmap') renderToday();
+      }
       document.querySelectorAll('.top-tab, .mob-tab').forEach(b => {
         b.setAttribute('aria-selected', b.dataset.room === room ? 'true' : 'false');
       });
+      if (room === 'home') renderHome();
       if (room === 'vault') renderVault();
       if (room === 'today') renderToday();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    document.querySelectorAll('.top-tab, .mob-tab').forEach(b => b.addEventListener('click', () => openRoom(b.dataset.room)));
+    document.querySelectorAll('.top-tab, .mob-tab').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.room !== 'round') {
+        const sb = document.getElementById('r-session-bar');
+        if (sb && !sessionActive) sb.classList.add('hidden');
+      }
+      openRoom(b.dataset.room);
+    }));
+    document.querySelectorAll('.ai-sub').forEach(b => b.addEventListener('click', () => {
+      aiSub = b.dataset.sub;
+      document.querySelectorAll('.ai-sub').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      document.getElementById('ai-coach-pane').classList.toggle('hidden', aiSub !== 'coach');
+      document.getElementById('room-today').classList.toggle('hidden', aiSub !== 'roadmap');
+      if (aiSub === 'roadmap') renderToday();
+    }));
 
     // ==================== ROOM 1: GUIDED 5-STEP ROUND ====================
     let activePack = FLAGSHIP_PACKS[0], curStep = 1, hLvl = 0, cTurn = 0, cMsgs = [], s1Cloze = false;
@@ -2794,6 +3032,11 @@ Start now with Question 1.`
         state.todayRounds = (state.todayRounds || 0) + 1;
         recordActivityDay();
         addXP(20);
+        if (sessionActive && sessionPhase === 3) {
+          document.getElementById('r-session-bar').classList.add('hidden');
+          enterSessionPhase4();
+          return;
+        }
         const nx = pickNextPackForLevel(state.targetLevel || 'B2');
         if (nx) startPack(nx, 1);
       }
@@ -3000,6 +3243,7 @@ Start now with Question 1.`
       const g = parseInt(b.dataset.g, 10);
       const k = wKey(vxCur);
       state.oxProgress[k] = fsrsNext(state.oxProgress[k], g, Date.now());
+      recordAdaptiveGrade(g);
       state.todayReviews = (state.todayReviews || 0) + 1;
       if (state.todayReviews >= 15) recordActivityDay();
       addXP(g >= 3 ? 8 : 5, true);
@@ -3652,6 +3896,325 @@ Start now with Question 1.`
     document.getElementById('qm-save').addEventListener('click', () => saveQuickWord(false));
     document.getElementById('qm-save-go').addEventListener('click', () => saveQuickWord(true));
 
+    // ==================== AUTO-PILOT DAILY SESSION & ADAPTIVE i+1 ENGINE ====================
+    let sessionActive = false, sessionPhase = 0;
+    let sp1Queue = [], sp1Idx = 0, sp1Target = 'a', sp1Done = false;
+    let sp2Queue = [], sp2Idx = 0;
+    let sp4Prompt = null, sp4Left = 90, sp4EndAt = 0;
+
+    function computeAdaptiveProfile() {
+      const recent = (state.recentGrades || []).slice(-20);
+      const base = ['B1', 'B2', 'C1'].includes(state.targetLevel) ? state.targetLevel : 'B2';
+      if (recent.length < 5) {
+        return { base, stretch: base === 'B1' ? 'B2' : 'C1', stretchRatio: 0.15, label: `${base} · Core`, acc: null };
+      }
+      const ok = recent.filter(g => g >= 3).length;
+      const acc = Math.round((ok / recent.length) * 100);
+      if (acc >= 80) {
+        const stretch = base === 'B1' ? 'B2' : 'C1';
+        return { base, stretch, stretchRatio: base === 'C1' ? 0 : 0.3, label: base === 'C1' ? 'C1 · Mastery' : `${base} → ${stretch} (${acc}%)`, acc };
+      }
+      if (acc < 60 && base !== 'B1') {
+        const ease = base === 'C1' ? 'B2' : 'B1';
+        return { base, stretch: ease, stretchRatio: 0.35, label: `${base} · تثبيت (${acc}%)`, acc };
+      }
+      return { base, stretch: base === 'B1' ? 'B2' : 'C1', stretchRatio: 0.2, label: `${base} · متوازن (${acc}%)`, acc };
+    }
+
+    function recordAdaptiveGrade(g) {
+      if (!Array.isArray(state.recentGrades)) state.recentGrades = [];
+      state.recentGrades.push(g);
+      if (state.recentGrades.length > 30) state.recentGrades = state.recentGrades.slice(-30);
+    }
+
+    function buildPhase1Pairs() {
+      const pairs = PRONOUNCE_LAB.pairs.slice();
+      // Sort weakest Egyptian-L1 pairs first so brain trains its actual blind spots
+      pairs.sort((x, y) => {
+        const wx = state.pairWeakness[x.a + '|' + x.b] || 0;
+        const wy = state.pairWeakness[y.a + '|' + y.b] || 0;
+        return (wy - wx) + (Math.random() - 0.5) * 0.6;
+      });
+      return pairs.slice(0, 3);
+    }
+
+    function buildPhase2Queue() {
+      const prof = computeAdaptiveProfile();
+      const now = Date.now();
+      const picked = [];
+      const seenKeys = new Set();
+      const pushRow = (row, reason) => {
+        if (!row) return;
+        const k = wKey(row);
+        if (seenKeys.has(k)) return;
+        seenKeys.add(k);
+        picked.push({ row, reason });
+      };
+
+      // 1. Due FSRS-6 cards sorted by lowest Retrievability R (urgent before forgetting)
+      const all = allWords();
+      const due = [];
+      for (let i = 0; i < all.length; i++) {
+        const pr = state.oxProgress[wKey(all[i])];
+        if (pr && pr.due <= now) due.push({ row: all[i], r: fsrsRetrievability(pr, now) });
+      }
+      due.sort((a, b) => a.r - b.r);
+      due.slice(0, 4).forEach(x => pushRow(x.row, 'مراجعة قبل النسيان (FSRS-6)'));
+
+      // 2. Unseen user-saved custom words (highest personal relevance)
+      const unseenCustom = state.customWords.filter(r => !state.oxProgress[wKey(r)]);
+      unseenCustom.slice(0, 2).forEach(r => pushRow(r, 'من كلماتك المحفوظة'));
+
+      // 3. Fill up to 6 with adaptive i+1 clean full sentences
+      const basePool = OXFORD_RAW.filter(r => r[1] === prof.base && isCleanSentence(r[5]) && !state.oxProgress[wKey(r)]);
+      const stretchPool = OXFORD_RAW.filter(r => r[1] === prof.stretch && isCleanSentence(r[5]) && !state.oxProgress[wKey(r)]);
+      while (picked.length < 6) {
+        const wantStretch = prof.stretchRatio > 0 && stretchPool.length && Math.random() < prof.stretchRatio;
+        const src = wantStretch ? stretchPool : (basePool.length ? basePool : OXFORD_RAW);
+        const cand = src[Math.floor(Math.random() * src.length)];
+        if (!cand) break;
+        pushRow(cand, wantStretch ? `تحدٍّ تلقائي (${cand[1]})` : `جملة جديدة (${cand[1]})`);
+      }
+      return picked;
+    }
+
+    function pickAdaptiveDeepPack() {
+      const prof = computeAdaptiveProfile();
+      const basePacks = packsForLevel(prof.base).filter(p => state.packMastery[p.id] !== 'mastered');
+      if (basePacks.length) return basePacks[0];
+      const stretchPacks = packsForLevel(prof.stretch).filter(p => state.packMastery[p.id] !== 'mastered');
+      if (stretchPacks.length) return stretchPacks[0];
+      return pickOxfordForLevel(prof.base) || FLAGSHIP_PACKS[0];
+    }
+
+    function renderHome() {
+      const prof = computeAdaptiveProfile();
+      document.getElementById('hm-adapt-lbl').textContent = prof.label;
+
+      const now = Date.now();
+      const dueCnt = Object.values(state.oxProgress).filter(p => p && p.due <= now).length;
+      const masteredCnt = Object.values(state.oxProgress).filter(p => p && p.m === 'mastered').length;
+      const deepPack = pickAdaptiveDeepPack();
+
+      document.getElementById('hm-ph-2-sub').textContent = dueCnt ? `${Math.min(6, dueCnt)} مستحقة الآن + جمل جديدة` : '6 جمل متكيّفة FSRS-6';
+      document.getElementById('hm-ph-3-sub').textContent = `كلمة اليوم: ${deepPack.word}`;
+
+      const startBtn = document.getElementById('hm-start');
+      startBtn.textContent = state.todaySessionDone ? 'بدء جلسة إضافية سريعة' : 'ابدأ جلسة اليوم';
+
+      document.getElementById('hm-stats-line').innerHTML = `
+        <span>مراجعات اليوم: <strong class="num" style="color:var(--fp-fg)">${state.todayReviews || 0}</strong></span>
+        <span>·</span>
+        <span>متقنة: <strong class="num" style="color:var(--fp-fg)">${masteredCnt}</strong></span>
+        <span>·</span>
+        <span>كلماتك المحفوظة: <strong class="num" style="color:var(--fp-fg)">${state.customWords.length}</strong></span>
+      `;
+
+      const rm = ROADMAP[Math.min(Math.max(0, state.month - 1), 3)];
+      document.getElementById('hm-book').textContent = rm.book;
+      document.getElementById('hm-show').textContent = rm.mainShow;
+      document.getElementById('hm-bch').textContent = `Ch ${state.bch}`;
+      document.getElementById('hm-sep').textContent = `Ep ${state.sep}`;
+
+      document.getElementById('hm-overview').classList.toggle('hidden', sessionActive);
+      document.getElementById('hm-media-strip').classList.toggle('hidden', sessionActive);
+      document.getElementById('hm-runner').classList.toggle('hidden', !sessionActive);
+    }
+
+    function setRunnerView(phaseId, phaseTitle, stepText, pct) {
+      ['run-p1', 'run-p2', 'run-p4', 'run-done'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== phaseId);
+      });
+      document.getElementById('run-phase-lbl').textContent = phaseTitle;
+      document.getElementById('run-step-cnt').textContent = stepText;
+      document.getElementById('run-prog').style.width = `${pct}%`;
+    }
+
+    function startDailySession() {
+      sessionActive = true;
+      sessionPhase = 1;
+      sp1Queue = buildPhase1Pairs();
+      sp1Idx = 0;
+      sp2Queue = buildPhase2Queue();
+      sp2Idx = 0;
+      renderHome();
+      renderSessionP1();
+    }
+
+    function renderSessionP1() {
+      const pair = sp1Queue[sp1Idx];
+      if (!pair) { enterSessionPhase2(); return; }
+      sp1Target = Math.random() < 0.5 ? 'a' : 'b';
+      sp1Done = false;
+      setRunnerView('run-p1', 'المرحلة 1 من 4 · تسخين الأذن', `${sp1Idx + 1} / ${sp1Queue.length}`, Math.round((sp1Idx / 12) * 100) + 8);
+      document.getElementById('rp1-a').textContent = pair.a;
+      document.getElementById('rp1-b').textContent = pair.b;
+      document.getElementById('rp1-a').removeAttribute('data-active');
+      document.getElementById('rp1-b').removeAttribute('data-active');
+      document.getElementById('rp1-fb').classList.add('hidden');
+      document.getElementById('rp1-next-wrap').classList.add('hidden');
+    }
+
+    function answerSessionP1(choice) {
+      if (sp1Done) return;
+      sp1Done = true;
+      const pair = sp1Queue[sp1Idx];
+      const ok = choice === sp1Target;
+      const pk = pair.a + '|' + pair.b;
+      state.phonemeStats.total += 1;
+      if (ok) {
+        state.phonemeStats.right += 1;
+        state.pairWeakness[pk] = Math.max(0, (state.pairWeakness[pk] || 0) - 1);
+      } else {
+        state.pairWeakness[pk] = (state.pairWeakness[pk] || 0) + 2;
+      }
+      saveS();
+      const fb = document.getElementById('rp1-fb');
+      const cw = sp1Target === 'a' ? pair.a : pair.b;
+      fb.textContent = (ok ? `صحيح (${cw}) — ` : `الكلمة كانت (${cw}) — `) + pair.tip;
+      fb.style.color = ok ? 'var(--fp-success)' : 'var(--fp-error)';
+      fb.classList.remove('hidden');
+      document.getElementById('rp1-next-wrap').classList.remove('hidden');
+    }
+
+    function enterSessionPhase2() {
+      sessionPhase = 2;
+      sp2Idx = 0;
+      renderSessionP2();
+    }
+
+    function renderSessionP2() {
+      const item = sp2Queue[sp2Idx];
+      if (!item) { enterSessionPhase3(); return; }
+      const [w, lvl, pos, ipa, def, ex] = item.row;
+      const pr = state.oxProgress[wKey(item.row)];
+      const pct = 25 + Math.round((sp2Idx / sp2Queue.length) * 35);
+      setRunnerView('run-p2', 'المرحلة 2 من 4 · تثبيت قبل النسيان', `${sp2Idx + 1} / ${sp2Queue.length}`, pct);
+      document.getElementById('rp2-lvl').textContent = lvl === 'CUSTOM' ? 'كلماتي' : lvl;
+      document.getElementById('rp2-reason').textContent = item.reason;
+      document.getElementById('rp2-sent').innerHTML = markWord(ex, w, false);
+      document.getElementById('rp2-word').textContent = w;
+      document.getElementById('rp2-ipa').textContent = ipa || '';
+      document.getElementById('rp2-def').textContent = def || '';
+      document.getElementById('rp2-back').classList.add('hidden');
+      document.getElementById('rp2-rev-wrap').classList.remove('hidden');
+      document.getElementById('rp2-grade-wrap').classList.add('hidden');
+      const now = Date.now();
+      [1, 2, 3, 4].forEach(g => {
+        const sim = fsrsNext(pr, g, now);
+        document.getElementById('riv-' + g).textContent = fmtInterval(sim.ivDays, g);
+      });
+    }
+
+    function enterSessionPhase3() {
+      sessionPhase = 3;
+      const pack = pickAdaptiveDeepPack();
+      startPack(pack, 1);
+      document.getElementById('r-session-bar').classList.remove('hidden');
+      openRoom('round');
+      toast(`المرحلة 3: كلمة اليوم "${pack.word}"`);
+    }
+
+    function enterSessionPhase4() {
+      sessionPhase = 4;
+      sp4Prompt = ARENA_QS[Math.floor(Math.random() * ARENA_QS.length)];
+      sp4Left = 90;
+      clearRecContainer('rp4-rec-out');
+      document.getElementById('rp4-txt').value = '';
+      document.getElementById('rp4-badge').textContent = `${sp4Prompt.badge} · تحدث 90 ثانية دون توقف`;
+      document.getElementById('rp4-q').textContent = sp4Prompt.q;
+      document.getElementById('rp4-time').textContent = fmtT(sp4Left);
+      document.getElementById('rp4-go').textContent = 'بدء 90 ثانية';
+      document.getElementById('rp4-chips').innerHTML = sp4Prompt.chips.map(c => `<span class="ltr text-xs px-2.5 py-1 rounded-md" style="background:var(--fp-sec);">${escHtml(c)}</span>`).join('');
+      openRoom('home');
+      setRunnerView('run-p4', 'المرحلة 4 من 4 · تحدّث 90 ثانية', 'الأخيرة', 85);
+    }
+
+    function finishDailySession() {
+      if (rp4Int) { clearInterval(rp4Int); rp4Int = null; }
+      state.todaySessionDone = true;
+      recordActivityDay();
+      addXP(40, true);
+      const prof = computeAdaptiveProfile();
+      document.getElementById('rd-summary').textContent = `أنهيت المراحل الأربع اليوم · أيام الالتزام: ${state.streak} · مستواك التكيّفي الآن: ${prof.label}`;
+      setRunnerView('run-done', 'اكتملت جلسة اليوم', '4 / 4', 100);
+    }
+
+    document.getElementById('hm-start').addEventListener('click', startDailySession);
+    document.getElementById('hm-commute-jump').addEventListener('click', () => {
+      openRoom('vault');
+      document.getElementById('vx-commute-box').classList.remove('hidden');
+    });
+    document.getElementById('hm-bp').addEventListener('click', () => { state.bch++; saveS(); renderHome(); });
+    document.getElementById('hm-sp').addEventListener('click', () => { state.sep++; saveS(); renderHome(); });
+    document.getElementById('run-exit').addEventListener('click', () => {
+      sessionActive = false; sessionPhase = 0;
+      stopAllTimers();
+      document.getElementById('r-session-bar').classList.add('hidden');
+      renderHome();
+    });
+    document.getElementById('r-skip-to-p4').addEventListener('click', () => {
+      document.getElementById('r-session-bar').classList.add('hidden');
+      enterSessionPhase4();
+    });
+
+    document.getElementById('rp1-play').addEventListener('click', () => {
+      const pair = sp1Queue[sp1Idx];
+      if (pair) playWordAudio(sp1Target === 'a' ? pair.a : pair.b);
+    });
+    document.getElementById('rp1-a').addEventListener('click', () => answerSessionP1('a'));
+    document.getElementById('rp1-b').addEventListener('click', () => answerSessionP1('b'));
+    document.getElementById('rp1-next').addEventListener('click', () => { sp1Idx++; renderSessionP1(); });
+
+    document.getElementById('rp2-play').addEventListener('click', () => {
+      const it = sp2Queue[sp2Idx]; if (it) speak(it.row[5], 0.94);
+    });
+    document.getElementById('rp2-word-play').addEventListener('click', () => {
+      const it = sp2Queue[sp2Idx]; if (it) playWordAudio(it.row[0]);
+    });
+    document.getElementById('rp2-slow').addEventListener('click', () => {
+      const it = sp2Queue[sp2Idx]; if (it) speak(it.row[5], 0.78);
+    });
+    document.getElementById('rp2-reveal').addEventListener('click', () => {
+      document.getElementById('rp2-back').classList.remove('hidden');
+      document.getElementById('rp2-rev-wrap').classList.add('hidden');
+      document.getElementById('rp2-grade-wrap').classList.remove('hidden');
+    });
+    document.querySelectorAll('.rp2-g').forEach(b => b.addEventListener('click', () => {
+      const it = sp2Queue[sp2Idx]; if (!it) return;
+      const g = parseInt(b.dataset.g, 10);
+      state.oxProgress[wKey(it.row)] = fsrsNext(state.oxProgress[wKey(it.row)], g, Date.now());
+      recordAdaptiveGrade(g);
+      state.todayReviews = (state.todayReviews || 0) + 1;
+      addXP(g >= 3 ? 8 : 5, true);
+      sp2Idx++;
+      renderSessionP2();
+    }));
+
+    document.getElementById('rp4-go').addEventListener('click', () => {
+      const btn = document.getElementById('rp4-go');
+      if (rp4Int) { clearInterval(rp4Int); rp4Int = null; btn.textContent = 'متابعة'; return; }
+      if (sp4Left <= 0) sp4Left = 90;
+      sp4EndAt = Date.now() + sp4Left * 1000;
+      btn.textContent = 'إيقاف مؤقت';
+      rp4Int = setInterval(() => {
+        sp4Left = Math.max(0, Math.ceil((sp4EndAt - Date.now()) / 1000));
+        document.getElementById('rp4-time').textContent = fmtT(sp4Left);
+        if (sp4Left <= 0) {
+          clearInterval(rp4Int); rp4Int = null; btn.textContent = 'إعادة 90 ثانية';
+          speak('Time is up.', 1);
+        }
+      }, 250);
+    });
+    bindRec('rp4-rec', 'rp4-rec-out', () => 'تسجيل 90 ثانية');
+    document.getElementById('rp4-claude').addEventListener('click', () => {
+      const ans = document.getElementById('rp4-txt').value.trim() || '(paste transcript here)';
+      copyText(`Review my 90-second English answer.\nQuestion: "${sp4Prompt ? sp4Prompt.q : ''}"\nAnswer: "${ans}"\nReturn ONLY upgraded phrases in **bold**, 2 calm Egyptian Arabic notes, and 2 TSV lines for FluentPlay.`, 'تم النسخ إلى Claude Pro');
+    });
+    document.getElementById('rp4-finish').addEventListener('click', finishDailySession);
+    document.getElementById('rd-gemini').addEventListener('click', () => copyText(MASTER_PROMPTS[1].body, 'تم نسخ برومبت Gemini Live'));
+    document.getElementById('rd-home').addEventListener('click', () => { sessionActive = false; sessionPhase = 0; renderHome(); });
+
     // ==================== PWA SERVICE WORKER & STORAGE PERSISTENCE ====================
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -3672,6 +4235,7 @@ Start now with Question 1.`
     renderArena();
     renderNF();
     renderPrompts();
+    openRoom('home');
   </script>
 </body>
 </html>
